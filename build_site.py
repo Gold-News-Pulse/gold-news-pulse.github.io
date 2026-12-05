@@ -26,15 +26,24 @@ def main(with_news: bool = True) -> None:
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     print("1/3 Market analysis…")
-    export_dashboard.main()
-    for n in NAMES:
-        rows = json.loads((export_dashboard.OUT / f"{n}.json").read_text(encoding="utf-8"))["rows"]
-        (DATA / f"{n}.json").write_text(json.dumps({"rows": rows, "updated": now}, ensure_ascii=False), encoding="utf-8")
-        pd.DataFrame(rows).to_csv(CSV / f"{n}.csv", index=False)
+    failed = []
+    try:
+        export_dashboard.main()
+        for n in NAMES:
+            rows = json.loads((export_dashboard.OUT / f"{n}.json").read_text(encoding="utf-8"))["rows"]
+            (DATA / f"{n}.json").write_text(json.dumps({"rows": rows, "updated": now}, ensure_ascii=False), encoding="utf-8")
+            pd.DataFrame(rows).to_csv(CSV / f"{n}.csv", index=False)
+    except Exception as e:  # keep the last good data online rather than breaking the site
+        failed.append("market")
+        print(f"  market analysis failed, keeping previous data: {e}")
 
     if with_news:
         print("2/3 News research…")
-        news_research.run()
+        try:
+            news_research.run()
+        except Exception as e:
+            failed.append("news")
+            print(f"  news research failed, keeping previous headlines: {e}")
     else:
         print("2/3 News research skipped")
     store = news_research.load_store()
@@ -49,6 +58,8 @@ def main(with_news: bool = True) -> None:
             '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
             f"<url><loc>{config.SITE_URL}/</loc><lastmod>{now[:10]}</lastmod><changefreq>hourly</changefreq></url></urlset>\n")
     print(f"Done: {DATA}")
+    if failed:  # the site is still published with the previous data; this marks the run so you notice
+        print(f"::warning::Kept previous data for: {', '.join(failed)}")
 
 
 if __name__ == "__main__":
