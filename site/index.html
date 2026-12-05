@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold News Pulse: what US news means for the gold price today</title>
+<meta name="description" content="Live gold sentiment, AI-read headlines that can move gold, this week's US news calendar and how gold reacted to every NFP, CPI and Fed release in the last 5 years. Explained in plain English.">
+<meta property="og:title" content="Gold News Pulse">
+<meta property="og:description" content="What today's US news means for the gold price, explained in plain English. Updated every few hours.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='7' fill='%23c9a227'/></svg>">
+<link rel="stylesheet" href="style.css">
+<!-- ADS: paste your Google AdSense <script> tag here once your site is approved -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#">Gold News Pulse</a>
+    <nav><a href="#news">News</a><a href="#week">This week</a><a href="#year">12 months</a><a href="#movers">What moves gold</a><a href="#how">How it works</a><a href="powerbi.html">Power BI</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" aria-labelledby="h-today">
+    <div>
+      <p class="kicker">Gold today · updated <span id="updated">…</span></p>
+      <h1 id="h-today"><span id="price">…</span> <small>per ounce</small></h1>
+      <p class="changes" id="changes"></p>
+      <p class="lead" id="verdict">Loading the latest data…</p>
+    </div>
+    <div class="gauges">
+      <div class="gauge card">
+        <h2>Market pressure</h2>
+        <p class="gnum" id="score">…</p>
+        <div class="meter" aria-hidden="true"><i id="score-mark"></i></div>
+        <p class="scale"><span>−100 bearish</span><span>+100 bullish</span></p>
+        <p class="muted small">Trend, momentum, the dollar, US interest rates and recent US data.</p>
+      </div>
+      <div class="gauge card">
+        <h2>News pulse, 24 h</h2>
+        <p class="gnum" id="pulse">…</p>
+        <div class="meter" aria-hidden="true"><i id="pulse-mark"></i></div>
+        <p class="scale"><span>−100 bearish</span><span>+100 bullish</span></p>
+        <p class="muted small" id="pulse-note">Headlines read and scored for gold.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="ad-slot" data-ad="top" hidden></div>
+
+  <section id="news" aria-labelledby="h-news">
+    <div class="sechead">
+      <h2 id="h-news">Latest news that can move gold</h2>
+      <div class="filters" role="group" aria-label="Filter headlines">
+        <button class="on" data-f="all">All</button><button data-f="bullish">Bullish</button><button data-f="bearish">Bearish</button><button data-f="high">High impact</button>
+      </div>
+    </div>
+    <p class="muted" id="news-note">Every few hours the agent searches Google News, the GDELT global news index and official Fed releases, then reads each headline and judges whether it pushes gold up or down, and why.</p>
+    <ol class="feed" id="feed"></ol>
+    <button class="more" id="more" hidden>Show more headlines</button>
+  </section>
+
+  <section id="week" aria-labelledby="h-week">
+    <h2 id="h-week">This week's US news</h2>
+    <p class="muted">High and medium impact releases, Pakistan time (PKT). Gold moves most when the real number lands far from the forecast.</p>
+    <div class="cards" id="weekcards"></div>
+  </section>
+
+  <section id="year" aria-labelledby="h-year">
+    <h2 id="h-year">Gold over the last 12 months, with every big US news day</h2>
+    <p class="muted">Each dot is a release day: <span class="up">green</span> = gold rose, <span class="down">red</span> = it fell. Bigger dot = bigger move. Point at a dot for details.</p>
+    <div class="chart card" id="yearchart"></div>
+  </section>
+
+  <div class="ad-slot" data-ad="middle" hidden></div>
+
+  <section id="movers" aria-labelledby="h-movers">
+    <h2 id="h-movers">Which US news moves gold the most?</h2>
+    <p class="muted">Average size of gold's move on release day over the last 5 years, up or down.</p>
+    <div class="chart card" id="rankchart"></div>
+    <h3>Which way does gold go? Look up any news</h3>
+    <p class="muted">"Stronger" means hotter inflation, more jobs, more spending or fewer layoffs than normal, the kind of news that usually lifts the dollar.</p>
+    <div class="tablewrap card"><table id="stats">
+      <thead><tr><th>News</th><th>Avg move</th><th>Last 12 m</th><th>After stronger: avg</th><th>…gold fell</th><th>After weaker: avg</th><th>…gold rose</th><th>Link to direction</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+
+  <section id="signals" aria-labelledby="h-signals">
+    <h2 id="h-signals">Why the market pressure score is <span id="score2">…</span></h2>
+    <p class="muted">Five signals add up to the score. Bars to the left push gold down; bars to the right push it up.</p>
+    <div class="chart card" id="signalchart"></div>
+  </section>
+
+  <section id="how" aria-labelledby="h-how">
+    <h2 id="h-how">How it works</h2>
+    <div class="cols">
+      <div><h3>The data</h3><p>Gold prices are COMEX gold futures daily closes. US releases (jobs, CPI, PCE, PPI, retail sales, GDP, jobless claims, Fed decisions) come from the St. Louis Fed (FRED / ALFRED) with their exact first-release dates. The weekly calendar comes from ForexFactory.</p></div>
+      <div><h3>The reaction</h3><p>For each release we measure gold's change from the previous close to the close on release day. "Stronger" or "weaker" than normal compares each number with its own recent average, in standard deviations, because free sources keep no record of past forecasts.</p></div>
+      <div><h3>The news</h3><p>Headlines are collected from Google News, GDELT and official Fed press releases. An AI model (Claude) reads each one and tags it bullish, bearish or neutral for gold, with its likely impact and a one-line reason. The news pulse weighs the last 24 hours.</p></div>
+    </div>
+    <p class="disclaimer"><b>Not financial advice.</b> This site is for education. Past reactions do not guarantee future ones, AI readings of headlines can be wrong, and daily moves include everything else that happened that day. Do your own research before you trade.</p>
+  </section>
+</main>
+
+<footer class="wrap foot"><p>Gold News Pulse · data refreshed automatically · <span id="updated2"></span></p></footer>
+<div class="tip" id="tip" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="app.js"></script>
+</body>
+</html>

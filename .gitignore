@@ -1,0 +1,8 @@
+# secrets: never commit
+.env
+# local caches and outputs (the site's own data lives in site/data)
+cache/
+output/
+__pycache__/
+*.pyc
+dashboard/

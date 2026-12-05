@@ -1,0 +1,39 @@
+// DAX measures for the Gold News Pulse report.
+// In Power BI Desktop: select the table named in each header, Modeling > New measure, paste one measure.
+
+// ----- Table: Market -----
+Gold Price = MAX ( Market[price] )
+Change 12m % = MAX ( Market[change_1y] ) / 100
+Change YTD % = MAX ( Market[change_ytd] ) / 100
+Change 20d % = MAX ( Market[change_20d] ) / 100
+Pressure Score = MAX ( Market[score] )
+Pressure Label = SELECTEDVALUE ( Market[label] )
+Data As Of = "Prices to " & FORMAT ( MAX ( Market[as_of] ), "d mmm yyyy" )
+
+// ----- Table: News -----
+Headlines 24h =
+CALCULATE ( COUNTROWS ( News ), News[published] >= NOW () - 1 )
+
+Bullish Headlines 24h =
+CALCULATE ( COUNTROWS ( News ), News[published] >= NOW () - 1, News[direction] = "bullish" )
+
+Bearish Headlines 24h =
+CALCULATE ( COUNTROWS ( News ), News[published] >= NOW () - 1, News[direction] = "bearish" )
+
+News Pulse 24h =
+VAR w = CALCULATE ( SUM ( News[Weight] ), News[published] >= NOW () - 1 )
+VAR s = CALCULATE ( SUM ( News[Signed weight] ), News[published] >= NOW () - 1 )
+RETURN IF ( w > 0, ROUND ( 100 * s / w, 0 ), 0 )
+
+News Pulse Label =
+VAR p = [News Pulse 24h]
+RETURN IF ( p >= 20, "BULLISH", IF ( p <= -20, "BEARISH", "MIXED" ) )
+
+// ----- Table: Releases -----
+Avg Gold Move % = AVERAGE ( Releases[gold_1d] ) / 100
+Avg Abs Gold Move % = AVERAGEX ( Releases, ABS ( Releases[gold_1d] ) ) / 100
+Share Gold Up = DIVIDE ( CALCULATE ( COUNTROWS ( Releases ), Releases[gold_1d] > 0 ), COUNTROWS ( Releases ) )
+Releases Count = COUNTROWS ( Releases )
+
+// ----- Table: EventStats -----
+Selected Event Link = SELECTEDVALUE ( EventStats[reliability], "pick one news type" )

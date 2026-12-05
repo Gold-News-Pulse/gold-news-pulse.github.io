@@ -1,0 +1,65 @@
+name: Update website
+
+on:
+  schedule:
+    - cron: "15 */3 * * *"   # every 3 hours (UTC)
+  workflow_dispatch: {}       # "Run workflow" button
+  push:
+    branches: [main]
+    paths: ["site/**", "*.py", "requirements.txt", ".github/workflows/update-site.yml"]
+
+permissions:
+  contents: write   # commits the refreshed data back, so headlines are kept between runs
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update-site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Reuse data cache
+        uses: actions/cache@v4
+        with:
+          path: cache
+          key: data-cache-${{ github.run_id }}
+          restore-keys: data-cache-
+
+      - name: Build data
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SITE_URL: ${{ vars.SITE_URL }}
+          NEWS_MODEL: ${{ vars.NEWS_MODEL }}
+        run: python build_site.py
+
+      - name: Save refreshed data to the repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site
+          git diff --cached --quiet || git commit -m "Update site data [skip ci]"
+          git push || echo "push skipped"
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4

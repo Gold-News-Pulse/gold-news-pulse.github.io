@@ -1,0 +1,9 @@
+title,when_pkt,date,impact,forecast,previous,status,event,note,avg_move,strong_avg,strong_p_down,weak_avg,weak_p_up
+ISM Manufacturing PMI,"Tue 01 Dec, 20:00",2026-12-01T15:00:00Z,Medium,55.0,55.5,released,,"Survey of factory managers. Above 50 = factories growing, below 50 = shrinking.",,,,,
+JOLTS Job Openings,"Tue 01 Dec, 20:00",2026-12-01T15:00:00Z,Medium,7.44M,7.52M,released,,Number of open job vacancies. Many openings = tight job market = strong dollar.,,,,,
+ISM Services PMI,"Thu 03 Dec, 20:00",2026-12-03T15:00:00Z,Medium,54.6,54.5,released,,Survey of service businesses (most of the US economy). Above 50 = growing.,,,,,
+Average Hourly Earnings m/m,"Fri 04 Dec, 18:30",2026-12-04T13:30:00Z,High,0.3%,0.4%,released,,"How fast wages are rising. Fast wage growth can push inflation and interest rates up, usually bad for gold.",,,,,
+Non-Farm Employment Change,"Fri 04 Dec, 18:30",2026-12-04T13:30:00Z,High,92K,165K,released,NFP,"How many jobs the US added last month. Strong hiring = strong dollar, usually bad for gold.",1.019,0.073,33.333,0.006,42.105
+Unemployment Rate,"Fri 04 Dec, 18:30",2026-12-04T13:30:00Z,High,4.1%,4.1%,released,UNEMP,"Share of Americans looking for work. Rising unemployment = weaker economy, usually good for gold.",1.035,0.2,41.176,0.306,50.0
+Prelim UoM Consumer Sentiment,"Fri 04 Dec, 20:00",2026-12-04T15:00:00Z,Medium,53.4,51.0,released,,How confident US consumers feel about the economy.,,,,,
+Prelim UoM Inflation Expectations,"Fri 04 Dec, 20:00",2026-12-04T15:00:00Z,Medium,,4.3%,released,,What consumers expect inflation to be. Higher expectations worry the Fed.,,,,,
