@@ -61,7 +61,7 @@ def main():
     def foot(topic, hashtags, extra=""):
         return "\n".join([
             "",
-            f"👉 {topic} free on our website: {LINK}",
+            f"👉 {topic[0].upper() + topic[1:]} free on our website: {LINK}",
             extra,
             "👍 Like, share and subscribe to Gold News Pulse for the weekly COT update.",
             "",
@@ -72,61 +72,61 @@ def main():
 
     reels = {
         "cot_explained": (
-            "What Is the COT Report? Gold's Biggest Traders Explained in 60 Seconds",
+            "The Report That Shows Who REALLY Moves Gold 🕵️ (COT Explained)",
             f"Every Friday the CFTC shows who is betting on gold: hedge funds, commercials and others. "
             f"Hedge funds are net long {L['mm_net']:,} contracts right now.",
             "the live COT data", COT_TAGS + ["what is cot report", "cot report explained"], HASH_COT),
         "cot_this_week": (
-            f"Hedge Funds Just Cut Gold Bets by {abs(L['mm_net_change']):,} Contracts (COT Report)",
+            f"🚨 Hedge Funds Just DUMPED {abs(L['mm_net_change']):,} Gold Contracts! What Now?",
             f"Latest COT report ({L['date']}): hedge funds net long {L['mm_net']:,} contracts, "
             f"change {L['mm_net_change']:+,} this week. COT index {ix}/100: {L['zone'].lower()}.",
             "This week's COT numbers", COT_TAGS + ["cot report this week", "gold weekly"], HASH_COT),
         "cot_index": (
-            f"The COT Index for Gold Is {ix}/100. What That Means",
+            f"Gold's Hedge Fund Gauge Just Hit {ix}/100 ⚠️ (COT Index)",
             "The COT index puts hedge fund positioning on a 0 to 100 scale against the last 3 years. "
             "80+ is crowded long, below 20 is washed out.",
             "The live COT index", COT_TAGS + ["cot index explained"], HASH_COT),
         "cot_myth": (
-            "\"Everyone Is Long Gold, So Sell\"? 19 Years of Data Say No",
+            "\"Everyone Is Long, SELL Gold!\" ❌ 19 Years of Data PROVE This Wrong",
             f"We tested {S['weeks']:,} weeks since {S['since'][:4]}. When hedge funds were crowded long, gold was higher "
             f"13 weeks later {crowd['up_13w']:.0f}% of the time, vs {wash['up_13w']:.0f}% when washed out.",
             "The full test", COT_TAGS + ["contrarian trading", "gold myth"], HASH_COT),
         "cot_together": (
-            "Do Hedge Funds Predict Gold? The Correlation Surprise",
+            "Can Hedge Funds Predict Gold? The Answer SHOCKED Me 😳",
             f"Fund flows and gold move together the same week (correlation {S['corr_same_week']:.2f}) "
             f"but say almost nothing about next week ({S['corr_next_week']:+.2f}).",
             "The gold vs hedge funds chart", COT_TAGS + ["gold correlation"], HASH_COT),
         "cot_commercials": (
-            "Why Banks and Miners Are ALWAYS Short Gold",
+            "Why Banks Are ALWAYS Betting AGAINST Gold 🏦 (The Real Reason)",
             f"Commercials (miners, refiners, bank swap dealers) are net short {abs(L['comm_net']):,} contracts. "
             "It is hedging, not a bet on a crash.",
             "The commercials' position", COT_TAGS + ["gold miners hedging", "swap dealers"], HASH_COT),
         "cot_howto": (
-            "How to Read the COT Report for Gold in 5 Steps (Free Tool)",
+            "Read Gold Like the PROS in 5 Steps 🔥 (Free COT Tool)",
             "Step by step: net position, weekly change, COT index and the odds table, all on our free website.",
             "Try it yourself", COT_TAGS + ["how to read cot report", "cot report tutorial"], HASH_COT),
         "goldman_2027": (
-            f"Goldman Sachs Cut Its Gold Target Twice: {money(gs['value'])} for 2027",
+            f"🚨 Goldman Sachs SLASHED Its Gold Target TWICE: {money(gs['value'])} for 2027",
             f"Goldman Sachs now sees gold at {money(gs['value'])} by end-2027 ({gs['note']}). "
             f"Gold today: {price}.",
             "All 7 bank forecasts", Y27_TAGS + ["goldman sachs gold forecast 2027"], HASH_27),
         "banks_2027": (
-            f"7 Big Banks Predict Gold in 2027: {money(O['bank_low'])} to {money(O['bank_high'])}",
+            f"7 Mega Banks REVEAL Gold Price for 2027 💰 {money(O['bank_low'])} to {money(O['bank_high'])}",
             "Morgan Stanley, UBS, JPMorgan, HSBC, Bank of America, Goldman Sachs and Commerzbank: "
             f"median {money(O['bank_median'])} ({O['bank_upside_pct']:+.1f}% from {price}).",
             "The bank forecast chart", Y27_TAGS + ["hsbc gold", "bank of america gold", "commerzbank gold"], HASH_27),
         "gold_2027_scenarios": (
-            f"Gold in 2027: Bear {money(sc['Bear']['price'])}, Base {money(sc['Base']['price'])}, Bull {money(sc['Bull']['price'])}",
+            f"Gold 2027: CRASH to {money(sc['Bear']['price'])} or BOOM to {money(sc['Bull']['price'])}? 📈📉",
             "Three scenarios for gold at the end of 2027, and what would have to happen for each.",
             "The scenarios", Y27_TAGS + ["gold bull case", "gold bear case"], HASH_27),
         "gold_one_year_range": (
-            "Where Could Gold Be in 1 Year? The Range of Normal",
+            "Where Will Gold Be in 1 YEAR? 20 Years of Data Say THIS ⏳",
             f"Gold's 1-year moves since 2006, applied to today ({price}): 1 in 10 years lower than "
             f"{money(O['stat_range']['p10'])}, middle {money(O['stat_range']['p50'])}, 1 in 10 higher than "
             f"{money(O['stat_range']['p90'])}.",
             "The 2027 outlook", Y27_TAGS + ["gold statistics"], HASH_27),
         "cot_history": (
-            "Hedge Funds' Biggest Gold Bets in History (And What Happened Next)",
+            "The BIGGEST Gold Bets in History 💥 And What Happened NEXT",
             f"Record net long {rec_hi:,} contracts ({d_hi:%b %Y}); lowest {rec_lo:,} ({d_lo:%b %Y}). "
             "The biggest hedge fund gold bets since 2007, and what gold did next.",
             "The full COT history", COT_TAGS + ["gold history"], HASH_COT),
@@ -180,9 +180,9 @@ def main():
         "Forecast sources:", sources, "",
         DISCLAIMER, "", HASH_27])
     for stem, title, desc, tags in [
-        ("cot_report_gold", "COT Report for Gold Explained: Do Hedge Funds Predict the Price? (19 Years Tested)",
+        ("cot_report_gold", "The Gold Report Wall Street Watches Every Friday 🕵️ COT Explained (19 Years Tested)",
          cot_desc, COT_TAGS + ["cot report tutorial", "how to read cot report", "gold trading strategy"]),
-        ("gold_2027_outlook", f"Gold Price Prediction 2027: What Goldman Sachs & 6 Big Banks Expect",
+        ("gold_2027_outlook", f"GOLD 2027: Goldman Sachs & 6 Mega Banks REVEAL Their Price Targets 💰",
          y27_desc, Y27_TAGS + ["gold price prediction", "gold long term"]),
     ]:
         mp4 = long_dir / f"{stem}_{day}.mp4"
