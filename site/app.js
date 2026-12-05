@@ -163,7 +163,85 @@ function signalChart() {
     (r) => [NICE[r.key] ?? r.key, `${sgn(r.points)}${Math.abs(r.points).toFixed(1)} of ±${r.max} points`, WHY[r.key]]);
 }
 
-function drawAll() { hero(); news(); week(); yearChart(); rankChart(); signalChart(); }
+
+// ---- COT ----
+const k = (v) => (num(v) == null ? '—' : d3.format(',')(Math.round(+v)));
+function cotStats() {
+  const S = D.cot_summary, L = S?.latest; if (!L) return;
+  $('#cot-date').textContent = day(parse(L.date));
+  $('#cot-corr').textContent = `correlation ${S.corr_same_week} in the same week, but only ${S.corr_next_week} with the next week`;
+  const box = $('#cotstats'); box.replaceChildren();
+  const add = (h, v, p, cls) => { const c = el('div', 'card'); c.append(el('h4', null, h), el('div', 'v ' + (cls ?? ''), v), el('p', 'muted', p)); box.append(c); };
+  add('Hedge funds net long', k(L.mm_net), `${k(L.mm_long)} long vs ${k(L.mm_short)} short contracts`);
+  add('Change this week', (L.mm_net_change >= 0 ? '+' : '−') + k(Math.abs(L.mm_net_change)), L.mm_net_change >= 0 ? 'Funds added to their bets on gold' : 'Funds cut their bets on gold', L.mm_net_change >= 0 ? 'up' : 'down');
+  add('COT index (3 years)', Math.round(L.cot_index) + ' / 100', L.zone + ': ' + L.meaning, L.cot_index >= 60 ? 'up' : L.cot_index <= 40 ? 'down' : '');
+  add('Share of all contracts', L.mm_net_pct + '%', `3-year range ${k(L.mm_net_3y_min)} to ${k(L.mm_net_3y_max)} net long`);
+  add('Commercials (hedgers)', k(L.comm_net), 'Usually net short: miners and banks lock in prices. Watch for big changes, not the sign.');
+  const tb = $('#cotzones tbody'); tb.replaceChildren();
+  for (const z of S.buckets) {
+    const tr = el('tr');
+    for (const v of [z.zone, k(z.weeks), pct(z.avg_4w), pct(z.avg_13w), p0(z.up_13w), pct(z.avg_26w), p0(z.up_26w)]) tr.append(el('td', null, v));
+    tb.append(tr);
+  }
+  const tr = el('tr'); for (const v of ['All weeks', k(S.weeks), '', pct(S.base_13w.avg), p0(S.base_13w.up), '', '']) tr.append(el('td', 'muted', v)); tb.append(tr);
+}
+function cotChart() {
+  const box = $('#cotchart'), rows = (D.cot ?? []).map((r) => ({...r, d: parse(r.date)}));
+  if (!rows.length) return;
+  const {svg, w, h} = svgIn(box, 380), m = {t: 8, r: 10, b: 24, l: 64}, split = 190;
+  const x = d3.scaleUtc(d3.extent(rows, (r) => r.d), [m.l, w - m.r]);
+  const yg = d3.scaleLinear(d3.extent(rows, (r) => r.gold), [split - 12, m.t]).nice(4);
+  const ym = d3.scaleLinear([Math.min(0, d3.min(rows, (r) => r.mm_net)), d3.max(rows, (r) => r.mm_net)], [h - m.b, split + 8]).nice(4);
+  const bw = Math.max(1, (w - m.l - m.r) / rows.length - 0.6);
+  for (const r of rows) if (r.cot_index != null && (r.cot_index >= 80 || r.cot_index <= 20))
+    svg.append('rect').attr('class', r.cot_index >= 80 ? 'zone-hi' : 'zone-lo').attr('x', x(r.d) - bw / 2).attr('width', bw + 0.6).attr('y', m.t).attr('height', h - m.b - m.t);
+  svg.append('g').selectAll('text').data(yg.ticks(4)).join('text').attr('x', m.l - 6).attr('y', yg).attr('dy', '.32em').attr('text-anchor', 'end').text(usd);
+  svg.append('g').selectAll('text').data(ym.ticks(4)).join('text').attr('x', m.l - 6).attr('y', ym).attr('dy', '.32em').attr('text-anchor', 'end').text(d3.format('~s'));
+  svg.append('g').selectAll('line').data(yg.ticks(4)).join('line').attr('class', 'grid').attr('x1', m.l).attr('x2', w - m.r).attr('y1', yg).attr('y2', yg);
+  svg.append('line').attr('class', 'axis').attr('x1', m.l).attr('x2', w - m.r).attr('y1', ym(0)).attr('y2', ym(0));
+  svg.append('path').attr('class', 'line').attr('d', d3.line((r) => x(r.d), (r) => yg(r.gold))(rows));
+  svg.append('g').selectAll('rect').data(rows).join('rect').attr('class', (r) => 'mmbar' + (r.mm_net < 0 ? ' neg' : ''))
+    .attr('x', (r) => x(r.d) - bw / 2).attr('width', bw).attr('y', (r) => ym(Math.max(0, r.mm_net))).attr('height', (r) => Math.abs(ym(r.mm_net) - ym(0)));
+  svg.append('text').attr('x', m.l + 4).attr('y', m.t + 10).attr('class', 'strong').text('Gold');
+  svg.append('text').attr('x', m.l + 4).attr('y', split + 18).attr('class', 'strong').text('Hedge funds net long');
+  svg.append('g').selectAll('text').data(x.ticks(w > 700 ? 6 : 3)).join('text').attr('x', x).attr('y', h - 6).attr('text-anchor', 'middle').text(d3.utcFormat('%Y'));
+  const near = (e) => { const [px] = d3.pointer(e); return rows[Math.max(0, Math.min(rows.length - 1, d3.bisectCenter(rows.map((r) => +r.d), +x.invert(px))))]; };
+  svg.append('rect').attr('x', m.l).attr('y', 0).attr('width', w - m.l - m.r).attr('height', h).attr('fill', 'transparent')
+    .on('pointerenter pointermove', (e) => { const r = near(e); showTip(e, [day(r.d), 'Gold ' + usd(r.gold), 'Funds net long ' + k(r.mm_net), r.cot_index != null ? 'COT index ' + Math.round(r.cot_index) + ' / 100' : '']); })
+    .on('pointerleave', hideTip);
+}
+
+// ---- 2027 outlook ----
+function outlook() {
+  const O = D.outlook; if (!O?.banks) return;
+  $('#ol-price').textContent = usd(O.price);
+  const box = $('#bankchart'), rows = O.banks.slice().sort((a, b) => b.value - a.value);
+  const {svg, w, h} = svgIn(box, rows.length * 34 + 30), m = {l: Math.min(150, w * 0.3), r: 70, t: 22};
+  const x = d3.scaleLinear([Math.min(O.price, d3.min(rows, (r) => r.value)) * 0.9, d3.max(rows, (r) => r.value) * 1.02], [m.l, w - m.r]);
+  const y = d3.scaleBand(rows.map((r) => r.bank), [m.t, h - 4]).padding(0.25);
+  const g = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (r) => `translate(0,${y(r.bank)})`);
+  g.append('text').attr('x', m.l - 8).attr('y', y.bandwidth() / 2).attr('dy', '.32em').attr('text-anchor', 'end').attr('class', 'strong').text((r) => r.bank);
+  g.append('rect').attr('class', (r) => 'bank' + (r.value < O.price ? ' below' : '')).attr('x', m.l).attr('height', y.bandwidth()).attr('rx', 3).attr('width', (r) => Math.max(2, x(r.value) - m.l));
+  g.append('text').attr('x', (r) => x(r.value) + 6).attr('y', y.bandwidth() / 2).attr('dy', '.32em').text((r) => usd(r.value));
+  svg.append('line').attr('class', 'now').attr('x1', x(O.price)).attr('x2', x(O.price)).attr('y1', m.t - 6).attr('y2', h);
+  svg.append('text').attr('x', x(O.price)).attr('y', 12).attr('text-anchor', 'middle').text('today ' + usd(O.price));
+  tipOn(g.append('rect').attr('width', w).attr('height', y.bandwidth()).attr('fill', 'transparent'),
+    (r) => [r.bank + ': ' + usd(r.value) + ' (' + r.kind + ')', pct(100 * (r.value / O.price - 1), 1) + ' from today', r.note, 'Reported ' + day(parse(r.date))]);
+  const sc = $('#scenarios'); sc.replaceChildren();
+  for (const s of O.scenarios) {
+    const c = el('div', 'card sc ' + s.name.toLowerCase());
+    c.append(el('h4', null, s.name + ' case, end of 2027'), el('div', 'v', usd(s.price)), el('p', 'muted', pct(100 * (s.price / O.price - 1), 1) + ' from today'), el('p', null, s.story));
+    sc.append(c);
+  }
+  const st = O.stat_range;
+  $('#ol-stat').textContent = `Our statistical range: if gold moves like it has in any year of the last 20, a year from now it would sit between ${usd(st.p10)} and ${usd(st.p90)} 8 times out of 10 (middle ${usd(st.p50)}). Funds' positioning today: ${O.cot_tilt.toLowerCase()}.`;
+  const tb = $('#banktable tbody'); tb.replaceChildren();
+  for (const r of rows) { const tr = el('tr'); for (const v of [r.bank, usd(r.value), r.kind, pct(100 * (r.value / O.price - 1), 1), day(parse(r.date)), r.note]) tr.append(el('td', null, v)); tb.append(tr); }
+  const src = $('#ol-src'); src.replaceChildren('Sources: ');
+  O.sources.forEach((u, i) => { const a = el('a', null, new URL(u).hostname.replace('www.', '')); a.href = u; a.target = '_blank'; a.rel = 'noopener nofollow'; src.append(a, i < O.sources.length - 1 ? ', ' : '. Bank views, not ours. Not financial advice.'); });
+}
+
+function drawAll() { hero(); news(); week(); yearChart(); rankChart(); signalChart(); cotStats(); cotChart(); outlook(); }
 
 (async () => {
   const v = Math.floor(Date.now() / 600000); // re-download at most every 10 minutes
@@ -171,8 +249,10 @@ function drawAll() { hero(); news(); week(); yearChart(); rankChart(); signalCha
   const names = ['market', 'sentiment_parts', 'gold_prices', 'releases', 'event_stats', 'this_week'];
   const [news_, ...rest] = await Promise.all([get('news'), ...names.map(get)]);
   names.forEach((n, i) => (D[n] = rest[i]?.rows ?? []));
+  const [cot, cs, ol] = await Promise.all(['cot', 'cot_summary', 'outlook'].map(get));
+  D.cot = cot?.rows ?? []; D.cot_summary = cs; D.outlook = ol;
   D.news = news_?.rows ?? []; D.pulse = news_?.pulse; D.newsUpdated = news_?.updated;
   if (news_ && !news_.ai) $('#news-note').textContent += ' (This update used keyword tagging only.)';
   drawAll();
-  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { yearChart(); rankChart(); signalChart(); }, 150); });
+  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { yearChart(); rankChart(); signalChart(); cotChart(); outlook(); }, 150); });
 })();

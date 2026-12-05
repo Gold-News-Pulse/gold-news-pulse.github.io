@@ -163,7 +163,7 @@ def bars(d, items, t, y0, start=0.3, step=0.25, maxv=None, h=70, gap=34, label_w
         d.text((x0 + full * a + 18, y + 8), val, font=F["bodyb"], fill=mix(c, a))
 
 
-def line_chart(d, pts, frac, box, color=GOLD, marks=()):
+def line_chart(d, pts, frac, box, color=GOLD, marks=(), fmt=None):
     x0, y0, x1, y1 = box
     vals = [p[1] for p in pts]
     lo, hi = min(vals), max(vals)
@@ -178,7 +178,7 @@ def line_chart(d, pts, frac, box, color=GOLD, marks=()):
         gy = y0 + (y1 - y0) * k / 3
         d.line([(x0, gy), (x1, gy)], fill=(45, 45, 52), width=2)
         gv = hi - (hi - lo) * k / 3
-        d.text((x0, gy - 44), money(gv), font=F["small"], fill=GREY)
+        d.text((x0, gy - 44), (fmt or money)(gv), font=F["small"], fill=GREY)
     m = max(2, int(n * frac))
     xy_pts = [xy(i, pts[i][1]) for i in range(m)]
     d.line(xy_pts, fill=color, width=9, joint="curve")
@@ -474,8 +474,13 @@ def set_canvas(w, h, cap_y):
 CAP_Y = 1530
 
 
+SHOW = {"gold news pulse dot github dot io": SITE}  # spoken form -> how captions show it
+
+
 def sentence_spans(text, speech):  # [(start, end, sentence)] spread over the spoken length
-    sentences = [x for x in re.split(r"(?<=[.?!])\s+", text) if x.strip()]
+    for said, shown in SHOW.items():
+        text = text.replace(said, shown)
+    sentences = [x for x in re.split(r"(?<=[.?!])\s+(?=[A-Z0-9$\"])", text) if x.strip()]
     total, acc, out = sum(len(x) for x in sentences), 0.0, []
     for x in sentences:
         span = speech * len(x) / total
@@ -484,7 +489,7 @@ def sentence_spans(text, speech):  # [(start, end, sentence)] spread over the sp
     return out
 
 
-def render_video(scenes, out, brand, voice, burn=True, settle=None, cover_at=2.2):
+def render_video(scenes, out, brand, voice, burn=True, settle=None, cover_at=2.2, sound=False):
     """scenes: [(narration, draw(d, t, dur))]. Writes out.mp4 + .png cover. Returns [(start, dur, speech, text)]."""
     global BASE
     BASE = BASE or base_image()
@@ -539,7 +544,20 @@ def render_video(scenes, out, brand, voice, burn=True, settle=None, cover_at=2.2
             print(f"    scene {si + 1}/{len(scenes)}  {T / 60:.1f} min", flush=True)
     writer.close()
     ff = imageio_ffmpeg.get_ffmpeg_exe()
-    if voice:
+    if voice and sound:  # narration on top of the synthesised suspense bed and effects
+        import sfx
+        audio = tmp / "voice.wav"
+        join_wavs(wavs, durs, audio)
+        starts = [x[0] for x in timing]
+        fx = sfx.build(starts, durs, [s[3] if len(s) > 3 else None for s in scenes], tmp / "fx.wav")
+        subprocess.run([ff, "-y", "-loglevel", "error", "-i", str(silent), "-i", str(audio), "-i", str(fx), "-filter_complex",
+                        "[1:a]aresample=44100,aformat=channel_layouts=stereo,volume=1.6,asplit=2[v][vk];"
+                        "[2:a]aformat=channel_layouts=stereo,volume=0.55[f];"
+                        "[f][vk]sidechaincompress=threshold=0.05:ratio=6:attack=20:release=400[d];"
+                        "[v][d]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]",
+                        "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-ar", "44100", "-b:a", "192k",
+                        "-shortest", str(out)], check=True)
+    elif voice:
         audio = tmp / "voice.wav"
         join_wavs(wavs, durs, audio)
         subprocess.run([ff, "-y", "-loglevel", "error", "-i", str(silent), "-i", str(audio), "-c:v", "copy", "-c:a", "aac",

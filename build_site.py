@@ -13,6 +13,7 @@ import pandas as pd
 
 import config
 import export_dashboard
+import cot
 import news_research
 
 DATA = config.SITE_DIR / "data"
@@ -36,6 +37,13 @@ def main(with_news: bool = True) -> None:
     except Exception as e:  # keep the last good data online rather than breaking the site
         failed.append("market")
         print(f"  market analysis failed, keeping previous data: {e}")
+
+    print("1b COT positioning and 2027 outlook…")
+    try:
+        cot.main()
+    except Exception as e:
+        failed.append("cot")
+        print(f"  COT update failed, keeping previous data: {e}")
 
     if with_news:
         print("2/3 News research…")

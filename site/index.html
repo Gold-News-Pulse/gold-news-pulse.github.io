@@ -16,7 +16,7 @@
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="#">Gold News Pulse</a>
-    <nav><a href="#news">News</a><a href="#week">This week</a><a href="#year">12 months</a><a href="#movers">What moves gold</a><a href="#how">How it works</a><a href="powerbi.html">Power BI</a></nav>
+    <nav><a href="#news">News</a><a href="#week">This week</a><a href="#year">12 months</a><a href="#movers">What moves gold</a><a href="#cot">COT</a><a href="#outlook">2027</a><a href="#how">How it works</a><a href="powerbi.html">Power BI</a></nav>
   </div>
 </header>
 
@@ -92,14 +92,45 @@
     <div class="chart card" id="signalchart"></div>
   </section>
 
+  <section id="cot" aria-labelledby="h-cot">
+    <h2 id="h-cot">COT report: what the big traders are doing in gold</h2>
+    <p class="muted">Every Friday the US regulator (CFTC) shows who holds COMEX gold futures as of Tuesday. <b>Managed money</b> = hedge funds and trend followers. <b>Commercials</b> = miners, refiners and the banks that hedge for them. Report of <span id="cot-date">…</span>.</p>
+    <div class="cotstats" id="cotstats"></div>
+    <div class="chart card" id="cotchart"></div>
+    <p class="muted small">Top: gold price. Bottom: hedge funds' net position (longs minus shorts, in contracts of 100 oz). Shaded band = the COT index zone. Point at the chart for any week.</p>
+    <h3>Does it predict gold? What 19 years of data say</h3>
+    <div class="tablewrap card"><table id="cotzones">
+      <thead><tr><th>COT index zone</th><th>Weeks</th><th>Gold 4 weeks later</th><th>13 weeks later</th><th>…rose</th><th>26 weeks later</th><th>…rose</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <div class="cols">
+      <div><h3>1. Read the direction</h3><p>Funds adding longs while gold rises confirms the trend. Week to week, fund flows and gold move together (<span id="cot-corr">…</span>).</p></div>
+      <div><h3>2. Check the extreme</h3><p>The COT index puts the funds' net position on a 0 to 100 scale against the last 3 years. Above 80 = crowded long, below 20 = washed out.</p></div>
+      <div><h3>3. Don't trade it alone</h3><p>In gold, "crowded long" has <b>not</b> been a good sell signal: trends often kept going. Use COT as a sentiment gauge next to the news and the market pressure score, not as a timing tool.</p></div>
+    </div>
+  </section>
+
+  <section id="outlook" aria-labelledby="h-outlook">
+    <h2 id="h-outlook">Gold in 2027: what the big banks expect</h2>
+    <p class="muted">Published bank forecasts in US dollars per ounce, against today's price of <b id="ol-price">…</b>. Banks revise these often; dates show when each was reported.</p>
+    <div class="chart card" id="bankchart"></div>
+    <div class="cards" id="scenarios"></div>
+    <p class="muted small" id="ol-stat"></p>
+    <div class="tablewrap card"><table id="banktable">
+      <thead><tr><th>Bank</th><th>2027 forecast</th><th>Type</th><th>vs today</th><th>Reported</th><th>Note</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="muted small" id="ol-src"></p>
+  </section>
+
   <section id="how" aria-labelledby="h-how">
     <h2 id="h-how">How it works</h2>
     <div class="cols">
-      <div><h3>The data</h3><p>Gold prices are COMEX gold futures daily closes. US releases (jobs, CPI, PCE, PPI, retail sales, GDP, jobless claims, Fed decisions) come from the St. Louis Fed (FRED / ALFRED) with their exact first-release dates. The weekly calendar comes from ForexFactory.</p></div>
+      <div><h3>The data</h3><p>Gold prices are COMEX gold futures daily closes. US releases (jobs, CPI, PCE, PPI, retail sales, GDP, jobless claims, Fed decisions) come from the St. Louis Fed (FRED / ALFRED) with their exact first-release dates. The weekly calendar comes from ForexFactory. Positioning comes from the CFTC Commitments of Traders report (disaggregated, COMEX gold).</p></div>
       <div><h3>The reaction</h3><p>For each release we measure gold's change from the previous close to the close on release day. "Stronger" or "weaker" than normal compares each number with its own recent average, in standard deviations, because free sources keep no record of past forecasts.</p></div>
       <div><h3>The news</h3><p>Headlines are collected from Google News, GDELT and official Fed press releases. An AI model (Claude) reads each one and tags it bullish, bearish or neutral for gold, with its likely impact and a one-line reason. The news pulse weighs the last 24 hours.</p></div>
     </div>
-    <p class="disclaimer"><b>Not financial advice.</b> This site is for education. Past reactions do not guarantee future ones, AI readings of headlines can be wrong, and daily moves include everything else that happened that day. Do your own research before you trade.</p>
+    <p class="disclaimer"><b>Not financial advice.</b> This site is for education. Past reactions do not guarantee future ones, AI readings of headlines can be wrong, and daily moves include everything else that happened that day. Bank forecasts are their own published views, not ours, and are often wrong. Do your own research before you trade.</p>
   </section>
 </main>
 

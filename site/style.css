@@ -103,3 +103,16 @@ tr:last-child td { border-bottom: 0; }
 }
 @media (max-width: 480px) { .gauges { grid-template-columns: 1fr; } .item { grid-template-columns: 1fr; } .item .dir { grid-row: auto; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .meter i { transition: none; } }
+
+/* COT + outlook */
+.cotstats { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin-top: 14px; }
+.cotstats .card { padding: 12px 14px; }
+.cotstats h4 { margin: 0; font-size: 13px; color: var(--muted); font-weight: 600; }
+.cotstats .v { font-size: 26px; font-weight: 600; margin: 2px 0; font-variant-numeric: tabular-nums; }
+.cotstats p { margin: 0; font-size: 13px; }
+.chart .mmbar { fill: var(--gold); } .chart .mmbar.neg { fill: var(--down); }
+.chart .zone-hi { fill: var(--up); opacity: .08; } .chart .zone-lo { fill: var(--down); opacity: .08; }
+.chart .now { stroke: var(--fg); stroke-dasharray: 4 3; }
+.chart .bank { fill: var(--gold); } .chart .bank.below { fill: var(--down); }
+.sc { padding: 14px 16px; } .sc h4 { margin: 0; } .sc .v { font-size: 28px; font-weight: 600; margin: 4px 0; }
+.sc.bear .v { color: var(--down); } .sc.bull .v { color: var(--up); } .sc.base .v { color: var(--gold); }
