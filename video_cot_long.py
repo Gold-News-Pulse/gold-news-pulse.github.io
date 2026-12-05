@@ -525,7 +525,7 @@ def thumb_2027(path, V):
     d.rounded_rectangle([780, 330, 1230, 650], 30, fill=(46, 139, 87))
     t1 = money(O["bank_median"])
     d.text((1005 - R.font(110).getlength(t1) / 2, 360), t1, font=R.font(110), fill=(255, 255, 255))
-    for i, t2 in enumerate([pct(O["bank_upside_pct"], 0) + "?", "middle bank target"]):
+    for i, t2 in enumerate([f"+{O['bank_upside_pct']:.1f}% upside", "middle bank target"]):
         f = R.font(54 if i == 0 else 34, i == 0)
         d.text((1005 - f.getlength(t2) / 2, 500 + i * 70), t2, font=f, fill=(255, 255, 255))
     img.save(path)
