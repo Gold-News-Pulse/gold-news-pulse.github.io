@@ -67,7 +67,7 @@ def main():
         videos.append({
             "file": str(mp4), "thumbnail": str(mp4.with_name(mp4.stem + "_thumbnail.png")), "captions": str(mp4.with_suffix(".srt")),
             "kind": "long",
-            "title": "What Moves Gold? 10 US News Releases Tested on 5 Years of Data (NFP, CPI, Fed)",
+            "title": f"Gold {'Fell' if big['gold_1d'] < 0 else 'Jumped'} {R.pct(big['gold_1d']).lstrip('-+')} in ONE Day: Which US News Really Moves Gold? (NFP, CPI, Fed Tested)",
             "description": desc,
             "tags": fit_tags(BASE_TAGS + ["what moves gold", "nfp gold", "cpi gold", "gold and inflation", "non farm payrolls",
                                           "how news affects gold", "gold price prediction", "fomc gold", "ppi", "core pce",
@@ -82,7 +82,7 @@ def main():
         "movers": ("Which US news moves gold the most? 5 years of data 📊 #shorts",
                    f"We ranked 10 US news releases by how much they move gold. {R.short(stats[0]['name'])} and "
                    f"{R.short(stats[1]['name'])} lead, and the biggest move came on {R.short(big['name'])} day: {R.pct(big['gold_1d'])}."),
-        "year": ("Gold's last 12 months in 45 seconds 📈 #shorts",
+        "year": ("Gold's last 12 months in 30 seconds 📈 #shorts",
                  f"Gold's year in one chart: from {R.money(D['gold'][0]['close'])} to a high of "
                  f"{R.money(max(r['close'] for r in D['gold']))}, now {R.money(m['price'])}. Plus the biggest US news days."),
     }

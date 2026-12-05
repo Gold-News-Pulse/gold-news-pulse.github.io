@@ -8,7 +8,7 @@ import pandas as pd
 import config
 from data_sources import EVENTS
 
-PKT = "Asia/Karachi"  # display timezone for event times
+UAE = "Asia/Dubai"  # display timezone for event times (Gulf Standard Time)
 
 
 def _f(v, fmt="{:+.2f}%"):
@@ -30,10 +30,10 @@ def week_text(scenarios: list[dict]) -> str:
         return "*THIS WEEK*\nNo high/medium impact USD events found."
     lines = ["*THIS WEEK – HIGH/MEDIUM IMPACT (USD)*"]
     for e in scenarios:
-        t = e["date"].tz_convert(PKT).strftime("%a %d %b %H:%M")
+        t = e["date"].tz_convert(UAE).strftime("%a %d %b %H:%M")
         tag = "🔥" if e["impact"] == "High" else "⚠️"
         done = "" if e["upcoming"] else " (released)"
-        lines.append(f"\n{tag} *{e['title']}* – {t} PKT{done}")
+        lines.append(f"\n{tag} *{e['title']}* – {t} UAE{done}")
         if e.get("forecast") or e.get("previous"):
             lines.append(f"   Fcst {e.get('forecast') or '-'} | Prev {e.get('previous') or '-'}")
         if "avg_move" in e:

@@ -390,7 +390,7 @@ def build(D):
     wk = D["week"]
 
     def week_draw(d, t, dur):
-        title(d, t, "This week's US calendar", "Pakistan time · forecast and previous reading")
+        title(d, t, "This week's US calendar", "UAE time · forecast and previous reading")
         hdr = [("When", 120), ("News", 520), ("Impact", 1180), ("Forecast", 1400), ("Previous", 1630)]
         for txt, x in hdr:
             d.text((x, 320), txt, font=F["small"], fill=GOLD)
@@ -403,9 +403,9 @@ def build(D):
                 d.text((x, y), str(txt), font=F["small"], fill=mix(c, a))
 
     highs = [r["title"] for r in wk if r["impact"] == "High"]
-    add(f"Here is this week's US calendar, in Pakistan time. There were {len(wk)} releases, "
+    add(f"Here is this week's US calendar, in UAE time. There were {len(wk)} releases, "
         f"{len(highs)} of them high impact: {R.listing(highs)}." if highs else
-        f"Here is this week's US calendar, in Pakistan time, with {len(wk)} releases.", week_draw, 3.0)
+        f"Here is this week's US calendar, in UAE time, with {len(wk)} releases.", week_draw, 3.0)
     from collections import Counter
     week_news = [r for r in R.rows("news") if r.get("relevant")]
     cats = Counter(r["category"] for r in week_news if r["category"] != "Other").most_common(6)

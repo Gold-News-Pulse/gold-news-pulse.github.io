@@ -128,7 +128,7 @@ PAGES = [
         text("t_note", 20, 690, 1240, 26, NOTE, "9pt", bold=False),
     ]),
     ("week", "This week", [
-        text("t_title", 20, 10, 1000, 50, "This week's US news (Pakistan time)", "22pt", color=GOLD),
+        text("t_title", 20, 10, 1000, 50, "This week's US news (UAE time)", "22pt", color=GOLD),
         table("tbl_week", 20, 70, 1240, 610,
               [(col("ThisWeek", "when_pkt"), "When"), (col("ThisWeek", "title"), "News"), (col("ThisWeek", "impact"), "Impact"),
                (col("ThisWeek", "status"), "Status"), (col("ThisWeek", "forecast"), "Forecast"), (col("ThisWeek", "previous"), "Previous"),

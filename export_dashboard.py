@@ -111,7 +111,7 @@ def main():
     # 4) this week's calendar with scenarios
     rows = []
     for e in r["scenarios"]:
-        rows.append({"title": e["title"], "when_pkt": e["date"].tz_convert("Asia/Karachi").strftime("%a %d %b, %H:%M"),
+        rows.append({"title": e["title"], "when_pkt": e["date"].tz_convert("Asia/Dubai").strftime("%a %d %b, %H:%M"),
                      "date": e["date"].strftime("%Y-%m-%dT%H:%M:%SZ"), "impact": e["impact"],
                      "forecast": e.get("forecast") or "", "previous": e.get("previous") or "",
                      "status": "upcoming" if e["upcoming"] else "released", "event": e.get("key") or "",
