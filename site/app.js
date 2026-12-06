@@ -65,15 +65,74 @@ function news() {
   for (const r of rows.slice(0, shown)) {
     const li = el('li', 'item card');
     li.append(el('span', 'dir ' + r.direction, r.direction));
-    const a = el('a', null, r.title); a.href = r.url; a.target = '_blank'; a.rel = 'noopener nofollow';
+    const a = el('a', null, r.title); a.href = '#news-' + r.id;
+    a.onclick = (e) => { e.preventDefault(); openNews(r.id); };
     const h = el('div'); h.append(a); li.append(h);
-    li.append(el('p', 'why', r.why));
+    li.append(el('p', 'why', r.by === 'keywords' ? (r.detail || r.why) : r.why));
     const meta = el('div', 'meta');
-    meta.append(el('span', null, r.source), el('span', null, ago(r.published)), el('span', 'tag ' + r.impact, r.impact + ' impact'), el('span', 'tag', r.category));
+    const more = el('button', 'open', 'Details →'); more.onclick = (e) => { e.stopPropagation(); openNews(r.id); };
+    meta.append(el('span', null, r.source), el('span', null, ago(r.published)), el('span', 'tag ' + r.impact, r.impact + ' impact'), el('span', 'tag', r.category), more);
+    li.onclick = (e) => { if (!e.target.closest('a,button')) openNews(r.id); };
     li.append(meta); feed.append(li);
   }
   $('#more').hidden = rows.length <= shown;
 }
+// ---- news details (click a headline) ----
+const uae = new Intl.DateTimeFormat('en-GB', {timeZone: 'Asia/Dubai', weekday: 'short', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'});
+const NEXT = {Fed: /fed|fomc|interest rate|funds rate/i, Inflation: /cpi|pce|ppi|inflation|price/i,
+  Jobs: /payroll|employment|jobless|unemployment|nfp|jolts|earnings/i, Economy: /gdp|retail|pmi|ism|sentiment|sales/i};
+function nextEvent(cat) {
+  const now = new Date().toISOString();
+  const up = (D.this_week ?? []).filter((e) => e.date >= now).sort((a, b) => (a.date < b.date ? -1 : 1));
+  const re = NEXT[cat] ?? NEXT.Fed;
+  return up.find((e) => re.test(e.title)) ?? up.find((e) => e.impact === 'High');
+}
+function openNews(id) {
+  const r = (D.news ?? []).find((x) => x.id === id); if (!r) return;
+  const b = $('#nd-body'); b.replaceChildren();
+  const top = el('div', 'row');
+  top.append(el('span', 'dir ' + r.direction, r.direction + ' for gold'), el('span', 'tag ' + r.impact, r.impact + ' impact'), el('span', 'tag', r.category));
+  if (r.official) top.append(el('span', 'tag', 'official source'));
+  b.append(top);
+  const h = el('h3', null, r.title); h.id = 'nd-title'; b.append(h);
+  b.append(el('p', 'row', `${r.source} · ${uae.format(new Date(r.published))} UAE · ${ago(r.published)}`));
+  b.append(el('h4', null, 'What it means for gold'));
+  if (r.by !== 'keywords') b.append(el('p', null, r.why));
+  if (r.detail) b.append(el('p', null, r.detail));
+  if (r.summary) { b.append(el('h4', null, `What ${r.source} says`)); b.append(el('blockquote', null, r.summary)); }
+  const g = D.gold, at = num(r.gold_at);
+  if (at != null && g && num(g.price) != null) {
+    b.append(el('h4', null, 'Gold since this news'));
+    const box = el('div', 'goldnow'), ch = (g.price / at - 1) * 100;
+    const cell = (lab, v, cls) => { const d = el('div'); d.append(el('span', 'small muted', lab), el('b', cls, v)); return d; };
+    box.append(cell('When published', usd(at)), cell('Latest', usd(g.price)), cell('Change', pct(ch), ch >= 0 ? 'up' : 'down'));
+    b.append(box);
+    b.append(el('p', 'small muted', `COMEX gold futures, hourly. Latest price at ${uae.format(new Date(g.at))} UAE. Moves also reflect other news.`));
+  }
+  const ev = nextEvent(r.category);
+  if (r.watch || ev) {
+    b.append(el('h4', null, 'What to watch next'));
+    if (r.watch) b.append(el('p', null, r.watch));
+    if (ev) b.append(el('p', null, `${ev.title}: ${ev.when_pkt} UAE${ev.forecast ? ` (forecast ${ev.forecast}, previous ${ev.previous || '—'})` : ''}.`));
+  }
+  b.append(el('h4', null, 'How we scored it'));
+  b.append(el('p', 'small muted', r.by === 'keywords'
+    ? `Tagged automatically from keywords in the headline${r.matched?.length ? ': "' + r.matched.join('", "') + '"' : ''}. Not financial advice.`
+    : 'Read and scored by our AI news analyst from the headline and the publisher\'s summary. Not financial advice.'));
+  const acts = el('div', 'acts');
+  const src = el('a', 'primary', `Read the full story at ${r.source} ↗`); src.href = r.url; src.target = '_blank'; src.rel = 'noopener nofollow';
+  const copy = el('button', null, 'Copy link');
+  copy.onclick = () => { navigator.clipboard?.writeText(location.origin + location.pathname + '#news-' + r.id); copy.textContent = 'Link copied'; };
+  const close = el('button', null, 'Close'); close.onclick = () => $('#nd').close();
+  acts.append(src, copy, close); b.append(acts);
+  history.replaceState(null, '', '#news-' + r.id);
+  const dlg = $('#nd'); if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0;
+}
+$('#nd-close').onclick = () => $('#nd').close();
+$('#nd').addEventListener('close', () => { if (location.hash.startsWith('#news-')) history.replaceState(null, '', location.pathname + location.search); });
+$('#nd').addEventListener('click', (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+addEventListener('hashchange', () => { if (location.hash.startsWith('#news-')) openNews(location.hash.slice(6)); });
+
 document.querySelectorAll('.filters button').forEach((b) => (b.onclick = () => {
   document.querySelectorAll('.filters button').forEach((x) => x.classList.toggle('on', x === b));
   filter = b.dataset.f; shown = 15; news();
@@ -251,8 +310,9 @@ function drawAll() { hero(); news(); week(); yearChart(); rankChart(); signalCha
   names.forEach((n, i) => (D[n] = rest[i]?.rows ?? []));
   const [cot, cs, ol] = await Promise.all(['cot', 'cot_summary', 'outlook'].map(get));
   D.cot = cot?.rows ?? []; D.cot_summary = cs; D.outlook = ol;
-  D.news = news_?.rows ?? []; D.pulse = news_?.pulse; D.newsUpdated = news_?.updated;
+  D.news = news_?.rows ?? []; D.pulse = news_?.pulse; D.newsUpdated = news_?.updated; D.gold = news_?.gold;
   if (news_ && !news_.ai) $('#news-note').textContent += ' (This update used keyword tagging only.)';
   drawAll();
+  if (location.hash.startsWith('#news-')) openNews(location.hash.slice(6));
   let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { yearChart(); rankChart(); signalChart(); cotChart(); outlook(); }, 150); });
 })();

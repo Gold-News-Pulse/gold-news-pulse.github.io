@@ -63,7 +63,7 @@
         <button class="on" data-f="all">All</button><button data-f="bullish">Bullish</button><button data-f="bearish">Bearish</button><button data-f="high">High impact</button>
       </div>
     </div>
-    <p class="muted" id="news-note">Every few hours the agent searches Google News, the GDELT global news index and official Fed releases, then reads each headline and judges whether it pushes gold up or down, and why.</p>
+    <p class="muted" id="news-note">Every few hours the agent searches Google News, the GDELT global news index and official Fed releases, then reads each headline and judges whether it pushes gold up or down, and why. Click any headline for the full details.</p>
     <ol class="feed" id="feed"></ol>
     <button class="more" id="more" hidden>Show more headlines</button>
   </section>
@@ -144,6 +144,10 @@
 
 <footer class="wrap foot"><p>Gold News Pulse · data refreshed automatically · <span id="updated2"></span></p></footer>
 <div class="tip" id="tip" hidden></div>
+<dialog class="nd card" id="nd" aria-labelledby="nd-title">
+  <button class="nd-x" id="nd-close" aria-label="Close details">&times;</button>
+  <div id="nd-body"></div>
+</dialog>
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <script src="app.js"></script>
 </body>

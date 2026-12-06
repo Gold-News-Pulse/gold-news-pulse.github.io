@@ -5,10 +5,14 @@ Federal Reserve press releases and BLS release feeds.
 Each new headline is read by Claude (if credentials are set) and tagged
 bullish / bearish / neutral for gold, with an impact level and a one-line plain-English reason.
 Without Claude, a keyword fallback tags them.
+Each headline also keeps details for its page on the site: a longer explanation, the publisher's own short summary
+(when the feed or page provides one), the keywords that tagged it, and the gold price when it was published.
 
   python news_research.py          -> updates site/data/news.json (the store is the file itself)
 """
+import bisect
 import email.utils
+import html
 import hashlib
 import json
 import re
@@ -69,6 +73,103 @@ def _iso(dt: datetime) -> str:
     return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def _clean(text: str, limit: int = 420) -> str:
+    """Plain text from an HTML snippet, cut at a sentence or word boundary."""
+    t = re.sub(r"<[^>]+>", " ", html.unescape(text or ""))
+    t = re.sub(r"\s+", " ", html.unescape(t)).strip()
+    if len(t) > limit:
+        t = t[:limit].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+    return t
+
+
+META = re.compile(r'<meta[^>]+(?:property|name)=["\'](?:og:description|description|twitter:description)["\'][^>]*>', re.I)
+
+
+def page_summary(url: str) -> str:
+    """The publisher's own short description of the story (og:description / meta description), if it has one."""
+    if not url or "news.google.com" in url:  # Google News links are redirects without the publisher's tags
+        return ""
+    try:
+        r = requests.get(url, headers=UA, timeout=8, stream=True)
+        if r.status_code != 200 or "html" not in r.headers.get("content-type", ""):
+            return ""
+        head = r.raw.read(400_000, decode_content=True).decode(r.encoding or "utf-8", "ignore")
+        for tag in META.findall(head):
+            m = re.search(r'content=["\']([^"\']{40,})["\']', tag, re.I)
+            if m:
+                return _clean(m.group(1))
+    except Exception:
+        pass
+    return ""
+
+
+def gold_series() -> list[tuple[str, float]]:
+    """Hourly COMEX gold futures closes for the last 10 days: [(iso time, price), ...]."""
+    try:
+        r = requests.get("https://query2.finance.yahoo.com/v8/finance/chart/GC=F",
+                         params={"range": "10d", "interval": "60m"}, headers=UA, timeout=20)
+        r.raise_for_status()
+        res = r.json()["chart"]["result"][0]
+        closes = res["indicators"]["quote"][0]["close"]
+        return [(_iso(datetime.fromtimestamp(t, timezone.utc)), round(c, 1))
+                for t, c in zip(res["timestamp"], closes) if c is not None]
+    except Exception as e:
+        print(f"  gold prices for news details: skipped ({str(e)[:50]})")
+        return []
+
+
+def price_at(series: list[tuple[str, float]], iso: str):
+    """Last gold price at or before a time (None if the time is older than the series)."""
+    i = bisect.bisect_right([t for t, _ in series], iso)
+    return series[i - 1][1] if i else None
+
+
+# Plain-English chain from a news type to gold, used when Claude did not write the details.
+CHAIN = {
+    "Fed": {"bullish": "Signs of lower US interest rates make gold, which pays no interest, more attractive, and usually weaken the dollar. Both tend to lift gold.",
+            "bearish": "Signs of higher US interest rates for longer raise the reward for holding dollars and bonds instead of gold, and usually lift the dollar. Both tend to weigh on gold.",
+            "neutral": "Fed news sets the path of US interest rates, the biggest single driver of gold. What matters is whether it sounds more dovish (good for gold) or more hawkish (bad for gold) than markets expected."},
+    "Inflation": {"bullish": "Cooler inflation gives the Fed room to cut rates. Lower rates and a softer dollar usually support gold.",
+                  "bearish": "Hotter inflation makes the Fed keep rates high or raise them. Higher yields and a firmer dollar usually push gold down in the short term.",
+                  "neutral": "Inflation decides how high the Fed keeps interest rates. A cooler-than-expected number tends to help gold; a hotter one tends to hurt it."},
+    "Jobs": {"bullish": "A weaker job market raises the odds of Fed rate cuts, which tends to weaken the dollar and lift gold.",
+             "bearish": "A strong job market lets the Fed keep rates high. That usually supports the dollar and weighs on gold.",
+             "neutral": "Jobs data shapes the Fed's next move. Weak numbers usually help gold; strong numbers usually hurt it."},
+    "Economy": {"bullish": "Signs of a slowing economy raise the odds of rate cuts and push investors toward safe assets, which tends to support gold.",
+                "bearish": "A strong economy lets the Fed keep rates high and draws money into riskier assets, which can weigh on gold.",
+                "neutral": "Growth data feeds into the Fed outlook. Weaker growth tends to help gold; stronger growth tends to hurt it."},
+    "Dollar & yields": {"bullish": "Gold is priced in dollars: a weaker dollar makes it cheaper for the rest of the world, and lower yields cut the cost of holding a metal that pays no interest.",
+                        "bearish": "A stronger dollar makes gold more expensive abroad, and higher yields make interest-paying assets more attractive than gold.",
+                        "neutral": "The dollar and US bond yields usually move against gold, so their direction is a key clue for the next move."},
+    "Geopolitics": {"bullish": "Wars, sanctions and political crises push investors toward safe-haven assets, and gold is the classic one.",
+                    "bearish": "Easing tensions reduce the need for safe havens, which can take some support away from gold.",
+                    "neutral": "Geopolitical risk tends to support gold when it rises and remove support when it fades."},
+    "Trade": {"bullish": "Tariffs and trade fights raise uncertainty and growth worries, which tends to lift safe-haven demand for gold.",
+              "bearish": "Trade deals and easing tariffs lower uncertainty, which can reduce safe-haven demand for gold.",
+              "neutral": "Trade policy matters for gold through uncertainty: more of it usually helps gold."},
+    "Central banks": {"bullish": "Central banks buying gold for their reserves is steady, large demand that has supported prices for years.",
+                      "bearish": "Central banks slowing or reversing their gold purchases removes an important source of demand.",
+                      "neutral": "Central-bank gold buying has been one of the biggest sources of demand in recent years."},
+    "Gold market": {"bullish": "This is news about the gold price itself. Strong price action often draws in more buyers, until the next big US release.",
+                    "bearish": "This is news about the gold price itself. Falling prices can trigger stop-losses and more selling, until buyers return at support.",
+                    "neutral": "This is commentary on the gold market itself. Watch the key levels and the next big US release for direction."},
+    "Other": {"bullish": "The headline leans positive for gold, but the link to the gold price is indirect.",
+              "bearish": "The headline leans negative for gold, but the link to the gold price is indirect.",
+              "neutral": "This story is related to gold, but it gives no clear push up or down on its own."},
+}
+
+
+def details(row: dict, title: str) -> dict:
+    """Fields for the story's details panel that do not need Claude."""
+    out = {}
+    if not row.get("detail"):
+        out["detail"] = CHAIN.get(row.get("category"), CHAIN["Other"]).get(row.get("direction"), CHAIN["Other"]["neutral"])
+    if row.get("by") == "keywords" and "matched" not in row:
+        t = title.lower()
+        out["matched"] = sorted({m.group(0) for pat, _, _ in RULES for m in [re.search(rf"\b(?:{pat})\b", t)] if m})
+    return out
+
+
 def _rss(url: str, source_default: str) -> list[dict]:
     r = requests.get(url, headers=UA, timeout=20)
     r.raise_for_status()
@@ -89,8 +190,11 @@ def _rss(url: str, source_default: str) -> list[dict]:
                 dt = dt.replace(tzinfo=timezone.utc)
         except (TypeError, ValueError):
             dt = datetime.now(timezone.utc)
+        desc = _clean(it.findtext("description") or "")
+        if desc and (desc.lower().startswith(title.lower()[:40]) or len(desc) < 40):  # Google repeats the headline
+            desc = ""
         if title:
-            out.append({"title": title, "url": link, "source": source, "published": _iso(dt)})
+            out.append({"title": title, "url": link, "source": source, "published": _iso(dt), "summary": desc})
     return out
 
 
@@ -177,8 +281,10 @@ SCHEMA = {
             "category": {"type": "string", "enum": ["Fed", "Inflation", "Jobs", "Economy", "Dollar & yields", "Geopolitics",
                                                      "Trade", "Central banks", "Gold market", "Other"]},
             "why": {"type": "string"},
+            "detail": {"type": "string"},
+            "watch": {"type": "string"},
         },
-        "required": ["id", "relevant", "direction", "impact", "category", "why"],
+        "required": ["id", "relevant", "direction", "impact", "category", "why", "detail", "watch"],
         "additionalProperties": False}}},
     "required": ["items"], "additionalProperties": False,
 }
@@ -188,7 +294,9 @@ SYSTEM = (
     "(neutral); how big the likely impact is (high = Fed decisions, CPI, payrolls, wars, big surprises; low = commentary "
     "or minor data); and give 'why' as one short plain-English sentence (max 25 words) a layman understands, naming the "
     "chain (e.g. hot inflation -> Fed keeps rates high -> stronger dollar -> gold down). Mark headlines about other "
-    "commodities, stocks only, ads or unrelated topics as relevant=false. Return every id you were given."
+    "commodities, stocks only, ads or unrelated topics as relevant=false. Also give 'detail': 2-3 plain sentences (max 70 "
+    "words) on what the news says and how it can move gold, without inventing facts beyond the headline and summary; "
+    "and 'watch': what to watch next to confirm the move (max 20 words). Return every id you were given."
 )
 
 
@@ -204,7 +312,8 @@ def claude_score(items: list[dict]) -> dict[str, dict]:
         return {}
     scores = {}
     for i in range(0, len(items), 30):
-        batch = [{"id": x["id"], "headline": x["title"], "source": x["source"]} for x in items[i:i + 30]]
+        batch = [{"id": x["id"], "headline": x["title"], "source": x["source"], "summary": x.get("summary", "")}
+                 for x in items[i:i + 30]]
         try:
             resp = client.beta.messages.create(
                 model=config.NEWS_MODEL,
@@ -269,16 +378,30 @@ def run() -> dict:
     new = sorted(fresh.values(), key=lambda x: x["published"], reverse=True)[:config.NEWS_MAX_NEW_PER_RUN]
     print(f"  {len(raw)} fetched, {len(new)} new to analyse, {len(old)} kept")
 
+    fetched = 0
+    for x in new:  # the publisher's own summary, for stories whose feed did not include one
+        if not x.get("summary") and fetched < 25 and "news.google.com" not in x["url"]:
+            x["summary"] = page_summary(x["url"])
+            fetched += 1
+
     scores = claude_score(new)
     for x in new:
         s = scores.get(x["id"]) or keyword_score(x["title"])
         old[x["id"]] = {"id": x["id"], "title": x["title"], "url": x["url"], "source": x["source"],
-                        "published": x["published"], "official": bool(x.get("official")), **s}
+                        "published": x["published"], "official": bool(x.get("official")), **s,
+                        "summary": x.get("summary", "")}
+
+    series = gold_series()
+    for r in old.values():  # details for every story, including ones stored before this field existed
+        r.update(details(r, r["title"]))
+        if r.get("gold_at") is None and series:
+            r["gold_at"] = price_at(series, r["published"])
 
     rows = sorted(old.values(), key=lambda r: r["published"], reverse=True)
     p = pulse(rows)
+    gold = {"price": series[-1][1], "at": series[-1][0]} if series else None
     STORE.write_text(json.dumps({"rows": rows, "pulse": p, "updated": _iso(datetime.now(timezone.utc)),
-                                 "ai": bool(scores)}, ensure_ascii=False), encoding="utf-8")
+                                 "ai": bool(scores), "gold": gold}, ensure_ascii=False), encoding="utf-8")
     print(f"  news pulse {p['score']:+d} ({p['label']}), {sum(r['relevant'] for r in rows)} relevant headlines stored")
     return p
 
