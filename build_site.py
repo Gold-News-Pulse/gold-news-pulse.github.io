@@ -64,7 +64,8 @@ def main(with_news: bool = True) -> None:
         (config.SITE_DIR / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {config.SITE_URL}/sitemap.xml\n")
         (config.SITE_DIR / "sitemap.xml").write_text(
             '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-            f"<url><loc>{config.SITE_URL}/</loc><lastmod>{now[:10]}</lastmod><changefreq>hourly</changefreq></url></urlset>\n")
+            f"<url><loc>{config.SITE_URL}/</loc><lastmod>{now[:10]}</lastmod><changefreq>hourly</changefreq></url>"
+            f"<url><loc>{config.SITE_URL}/weekly.html</loc><changefreq>weekly</changefreq></url></urlset>\n")
     print(f"Done: {DATA}")
     if failed:  # the site is still published with the previous data; this marks the run so you notice
         print(f"::warning::Kept previous data for: {', '.join(failed)}")
