@@ -1,0 +1,72 @@
+{
+  "note": "Trade plans published by Gold News Pulse. Prices are COMEX gold futures (GC). Times UAE. Education only, not financial advice.",
+  "plans": [
+    {
+      "id": "2026-12-08-daily",
+      "type": "daily",
+      "date": "2026-12-08",
+      "valid": ["2026-12-08", "2026-12-08"],
+      "title": "Gold (XAUUSD) Analysis: Buyers TRAPPED… Crash Before the Fed?",
+      "summary": "Monday swept Friday's high (3,822) to 3,848, trapped the breakout buyers and fell ~$70. Monday's volume profile: POC 3,784, value area 3,779 - 3,806. Day before the Fed: expect rotation inside value unless a level breaks.",
+      "chart": "15-minute",
+      "video": "b_a7qvCMjDI",
+      "short": "UuqnCLKRYfQ",
+      "levels": [
+        {"name": "Monday high (sweep)", "price": 3848},
+        {"name": "Friday high / buy-side liquidity", "price": 3822},
+        {"name": "Value area high (VAH)", "price": 3806},
+        {"name": "Point of control (POC)", "price": 3784},
+        {"name": "Value area low (VAL)", "price": 3779},
+        {"name": "Monday low / sell-side liquidity", "price": 3772}
+      ],
+      "setups": [
+        {"side": "buy", "name": "Above VAH", "when": "A 15-minute close holds above 3,806", "entry": [3800, 3806], "stop": 3785, "targets": [3822, 3848]},
+        {"side": "sell", "name": "Rejection", "when": "Price rejects 3,821-3,823 again", "entry": [3821, 3823], "stop": 3832, "targets": [3784, 3779]},
+        {"side": "sell", "trigger": true, "name": "Break of Monday low", "when": "A 15-minute close below 3,772", "entry": [3766, 3772], "stop": 3790, "targets": [3750, 3735]},
+        {"side": "buy", "name": "Weekly buy zone", "when": "Price reaches the weekly demand (plan A from Sunday)", "entry": [3735, 3750], "stop": 3685, "targets": [3820, 3870]}
+      ],
+      "review": [
+        {"level": "Buy-side liquidity above 3,822", "status": "Taken", "note": "Swept to 3,848 in the first 90 minutes on Monday", "ok": true},
+        {"level": "Weekly supply 3,857 - 3,905", "status": "Not reached", "note": "Monday's high stopped $9 short", "ok": null},
+        {"level": "Weekly buy zone 3,735 - 3,750", "status": "Not tested yet", "note": "Monday's low held about $21 above it", "ok": null},
+        {"level": "Weekly pivot 3,733", "status": "Holding above", "note": "Weekly bias unchanged", "ok": true}
+      ],
+      "events": ["Wed 9 Dec 23:00: Fed rate decision (exp. +25 bp to 4.25%)", "Thu 10 Dec 17:30: US CPI"],
+      "images": [
+        {"src": "img/daily/2026-12-08-sweep.jpg", "cap": "Monday: Friday's high taken (buy stops), then rejected."},
+        {"src": "img/daily/2026-12-08-london.jpg", "cap": "London retest of 3,823 fails; New York low 3,772; close 3,806."},
+        {"src": "img/daily/2026-12-08-profile.jpg", "cap": "Monday's volume profile: POC 3,784, VAH 3,806, VAL 3,779."},
+        {"src": "img/daily/2026-12-08-levels.jpg", "cap": "How Sunday's weekly levels played on Monday."},
+        {"src": "img/daily/2026-12-08-bull.jpg", "cap": "Bullish case: hold above VAH, buy 3,800-3,806."},
+        {"src": "img/daily/2026-12-08-bear.jpg", "cap": "Bearish case: rejection at 3,821-3,823, or a break of Monday's low."}
+      ]
+    },
+    {
+      "id": "2026-12-07-weekly",
+      "type": "weekly",
+      "date": "2026-12-06",
+      "valid": ["2026-12-07", "2026-12-11"],
+      "title": "Gold weekly outlook 7-11 Dec: explosion or crash?",
+      "summary": "Gold closed the week at 3,783 (+3.9%) into Fed and CPI week. Buy dips above 3,685; flip to selling only on a 4-hour close below 3,595; respect supply at 3,857 - 3,905.",
+      "chart": "4-hour",
+      "video": "lxyPNF9DTPM",
+      "short": "yvNXg1nwACs",
+      "page": "weekly.html",
+      "levels": [
+        {"name": "Weekly supply (top)", "price": 3905},
+        {"name": "Weekly supply (bottom)", "price": 3857},
+        {"name": "Equal highs / buy-side liquidity", "price": 3822},
+        {"name": "Weekly pivot", "price": 3733},
+        {"name": "Equal lows / sell-side liquidity", "price": 3654},
+        {"name": "Breakdown trigger", "price": 3595}
+      ],
+      "setups": [
+        {"side": "buy", "name": "Plan A: buy the dip", "when": "Pullback into Friday's demand holds", "entry": [3735, 3750], "stop": 3685, "targets": [3820, 3870]},
+        {"side": "buy", "name": "Plan B: sweep & reclaim", "when": "Equal lows near 3,654 are swept, then reclaimed", "entry": [3645, 3660], "stop": 3588, "targets": [3733, 3820]},
+        {"side": "sell", "trigger": true, "name": "Breakdown: sell the retest", "when": "Only after a 4H close below 3,595", "entry": [3595, 3610], "stop": 3662, "targets": [3505, 3430]},
+        {"side": "sell", "name": "At resistance", "when": "Rejection at weekly supply", "entry": [3857, 3905], "stop": 3962, "targets": [3790]}
+      ],
+      "events": ["Wed 9 Dec 23:00: Fed rate decision", "Thu 10 Dec 17:30: US CPI", "Fri 11 Dec 23:00: Fed's Waller + funding deadline"]
+    }
+  ]
+}

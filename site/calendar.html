@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold Trade Calendar: daily and weekly XAUUSD trade plans | Gold News Pulse</title>
+<meta name="description" content="A calendar of every Gold News Pulse trade plan for gold (XAU/USD): pick a date to see the entry zones, stop losses, targets, key levels, US news and the video, with live status against the current gold price.">
+<meta property="og:title" content="Gold Trade Calendar: daily XAUUSD trade plans by date">
+<meta property="og:description" content="Entries, stops and targets for gold, by date, with the live price and the US news that can move it.">
+<meta property="og:image" content="https://gold-news-pulse.github.io/img/daily/2026-12-08-summary.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='7' fill='%23c9a227'/></svg>">
+<link rel="stylesheet" href="style.css">
+<style>
+.calhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 0 10px; }
+.calhead h3 { margin: 0; font-size: 20px; }
+.calhead button, .legend span { font: inherit; }
+.calhead button { background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.cal .dow { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding: 0 6px; }
+.day { min-height: 104px; padding: 6px 7px; text-align: left; font: inherit; color: var(--fg); cursor: pointer; display: flex; flex-direction: column; gap: 3px; }
+.day:hover { border-color: var(--gold); }
+.day.out { opacity: .35; } .day.today { outline: 2px solid var(--gold); outline-offset: -2px; }
+.day.sel { background: color-mix(in srgb, var(--gold) 16%, var(--panel)); border-color: var(--gold); }
+.day .n { font-weight: 600; font-size: 14px; }
+.chip { display: block; font-size: 11.5px; line-height: 1.35; border-radius: 6px; padding: 1px 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip.daily { background: var(--gold); color: #1a1406; font-weight: 600; }
+.chip.weekly { background: color-mix(in srgb, #4a7fd4 28%, transparent); color: var(--fg); }
+.chip.ev { border: 1px solid var(--down); color: var(--down); }
+.chip.ev.medium { border-color: var(--warn); color: var(--warn); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13px; color: var(--muted); margin-top: 10px; align-items: center; }
+.legend .chip { display: inline-block; }
+.plan { padding: 18px 20px; margin-top: 16px; }
+.plan h3 { margin: 4px 0 6px; font-size: 22px; }
+.plan .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--muted); }
+.setups td:nth-child(n+2) { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.st { display: inline-block; font-size: 12.5px; font-weight: 600; border-radius: 10px; padding: 1px 9px; border: 1px solid var(--line); white-space: nowrap; }
+.st.live { color: #1a1406; background: var(--gold); border-color: var(--gold); }
+.st.wait { color: var(--muted); } .st.bad { color: var(--down); border-color: var(--down); } .st.old { opacity: .6; }
+.lv { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; margin-top: 10px; }
+.lv div { padding: 8px 12px; font-size: 14px; } .lv b { font-variant-numeric: tabular-nums; font-size: 17px; display: block; }
+.lv .near { border-color: var(--gold); }
+.rv { margin: 8px 0 0; padding-left: 0; list-style: none; } .rv li { margin: 4px 0; font-size: 15px; }
+.video { position: relative; width: 100%; aspect-ratio: 16 / 9; margin-top: 14px; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: var(--radius); }
+.vrow { display: grid; grid-template-columns: 2.2fr 1fr; gap: 16px; align-items: start; }
+.vshort { aspect-ratio: 9 / 16; }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+.shots figure { margin: 0; } .shots img { width: 100%; height: auto; display: block; border-radius: var(--radius); border: 1px solid var(--line); }
+.shots figcaption { font-size: 13.5px; color: var(--muted); margin-top: 5px; }
+.how { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-top: 12px; }
+.how div { padding: 14px 16px; } .how p { margin: 4px 0 0; font-size: 14px; }
+.livep { font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+  .day { min-height: 64px; } .chip { font-size: 0; height: 6px; padding: 0; } .vrow, .shots { grid-template-columns: 1fr; }
+  .vshort { max-width: 340px; }
+}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8495180378897440"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="top"><div class="wrap bar"><a class="brand" href="./">Gold News Pulse</a><nav><a href="./">Dashboard</a><a href="calendar.html"><b>Trade calendar</b></a><a href="weekly.html">Weekly outlook</a><a href="#plan">Plan</a><a href="#how">How to use</a><a href="powerbi.html">Power BI</a></nav></div></header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="h-cal" style="margin-bottom:24px">
+    <div>
+      <p class="kicker">Trade calendar · gold (XAU/USD) · COMEX futures</p>
+      <h1 id="h-cal" style="font-size:clamp(34px,6vw,56px)">Every trade plan, by date</h1>
+      <p class="lead">Pick a date to see that day's plan: where to buy or sell, the stop loss, the targets and the US news. The status updates against the live gold price.</p>
+    </div>
+    <div class="gauges">
+      <div class="gauge card"><h2>Gold now</h2><p class="gnum livep" id="live">…</p><p class="muted small" id="live-at">COMEX gold futures</p></div>
+      <div class="gauge card"><h2>Today's plan</h2><p class="gnum" style="font-size:22px" id="today-plan">…</p><p class="muted small" id="today-note"></p></div>
+    </div>
+  </section>
+
+  <section id="calendar" aria-labelledby="h-month" style="margin-top:0">
+    <div class="calhead"><button id="prev" aria-label="Previous month">‹</button><h3 id="h-month">…</h3><button id="next" aria-label="Next month">›</button></div>
+    <div class="cal" id="cal" role="grid"></div>
+    <div class="legend"><span><span class="chip daily">Daily plan</span></span><span><span class="chip weekly">Weekly plan</span></span><span><span class="chip ev">High-impact US news</span></span><span>Times are UAE (GMT+4).</span></div>
+  </section>
+
+  <section id="plan" aria-live="polite" style="margin-top:28px"><div id="plans"></div></section>
+
+  <section id="how" aria-labelledby="h-how">
+    <h2 id="h-how">How to use a plan</h2>
+    <div class="how">
+      <div class="card"><b>1. Check the condition</b><p>Each setup has a trigger, for example "a 15-minute close above 3,806". No trigger, no trade.</p></div>
+      <div class="card"><b>2. Enter in the zone</b><p>Use the entry range, not the middle of nowhere. If price is far away, wait.</p></div>
+      <div class="card"><b>3. Stop loss first</b><p>Place the stop when you enter. If price reaches it, the idea was wrong.</p></div>
+      <div class="card"><b>4. Take profit at targets</b><p>Many traders take part off at target 1 and move the stop to break-even.</p></div>
+      <div class="card"><b>5. Respect the news</b><p>Spreads widen and candles get big around Fed and CPI releases. Size small or wait.</p></div>
+    </div>
+    <p class="disclaimer" style="margin-top:16px"><b>Not financial advice.</b> For education only. Futures and CFDs are leveraged and carry high risk; you can lose more than you deposit. Plans are written before the session and are not updated intraday. The live status is automatic and can lag the market.</p>
+  </section>
+</main>
+<footer class="wrap foot"><p>Gold News Pulse · daily plans on trading days, weekly outlook every Sunday · <a href="./">live dashboard</a></p></footer>
+<script>
+const $ = (s) => document.querySelector(s);
+const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
+const fmt = (v) => Number(v).toLocaleString('en-US', {maximumFractionDigits: 1});
+const uaeDay = (d) => new Intl.DateTimeFormat('en-CA', {timeZone: 'Asia/Dubai'}).format(d);           // YYYY-MM-DD
+const uaeTime = new Intl.DateTimeFormat('en-GB', {timeZone: 'Asia/Dubai', weekday: 'short', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit'});
+const TODAY = uaeDay(new Date());
+let PLANS = [], EVENTS = [], PRICE = null, view, sel;
+
+function plansOn(day) {
+  return PLANS.filter((p) => (p.type === 'daily' ? p.date === day : day >= p.date && day <= p.valid[1]));
+}
+function status(s, plan) {
+  if (plan.valid[1] < TODAY) return ['old', 'Expired'];
+  if (plan.valid[0] > TODAY) return ['wait', 'Upcoming'];
+  if (PRICE == null) return ['wait', '…'];
+  const [lo, hi] = s.entry, p = PRICE;
+  if (s.trigger && s.side === 'sell' && p > hi) return ['wait', `Waiting for the break · $${fmt(p - hi)} above`];
+  if (s.trigger && s.side === 'buy' && p < lo) return ['wait', `Waiting for the break · $${fmt(lo - p)} below`];
+  if (s.side === 'buy') {
+    if (p < s.stop) return ['bad', 'Below stop: invalid'];
+    if (p >= lo && p <= hi) return ['live', 'In entry zone now'];
+    if (p > hi) return ['wait', `Waiting · $${fmt(p - hi)} above entry`];
+    return ['wait', `Below entry · wait for reclaim`];
+  }
+  if (p > s.stop) return ['bad', 'Above stop: invalid'];
+  if (p >= lo && p <= hi) return ['live', 'In entry zone now'];
+  if (p < lo) return ['wait', `Waiting · $${fmt(lo - p)} below entry`];
+  return ['wait', 'Above entry · wait for rejection'];
+}
+
+function renderCal() {
+  const [y, m] = view;
+  $('#h-month').textContent = new Date(Date.UTC(y, m, 1)).toLocaleDateString('en-GB', {month: 'long', year: 'numeric', timeZone: 'UTC'});
+  const cal = $('#cal'); cal.replaceChildren();
+  for (const d of ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']) cal.append(el('div', 'dow', d));
+  const first = new Date(Date.UTC(y, m, 1)), start = new Date(first);
+  start.setUTCDate(1 - ((first.getUTCDay() + 6) % 7));
+  for (let i = 0; i < 42; i++) {
+    const d = new Date(start); d.setUTCDate(start.getUTCDate() + i);
+    if (i >= 35 && d.getUTCMonth() !== m) break;
+    const key = d.toISOString().slice(0, 10);
+    const b = el('button', 'day card'); b.type = 'button';
+    if (d.getUTCMonth() !== m) b.classList.add('out');
+    if (key === TODAY) b.classList.add('today');
+    if (key === sel) b.classList.add('sel');
+    b.append(el('span', 'n', d.getUTCDate()));
+    const ps = plansOn(key);
+    for (const p of ps) b.append(el('span', 'chip ' + p.type, p.type === 'daily' ? 'Daily plan' : 'Weekly plan'));
+    for (const e of EVENTS.filter((e) => e.day === key).slice(0, 2)) b.append(el('span', 'chip ev ' + e.impact.toLowerCase(), e.short));
+    b.setAttribute('aria-label', `${key}${ps.length ? ', ' + ps.length + ' plan(s)' : ''}`);
+    b.onclick = () => select(key);
+    cal.append(b);
+  }
+}
+
+function setupTable(plan) {
+  const wrap = el('div', 'tablewrap card'); wrap.style.marginTop = '12px';
+  const t = el('table', 'setups');
+  t.innerHTML = '<thead><tr><th>Setup</th><th>Entry</th><th>Stop</th><th>Targets</th><th>Status now</th></tr></thead>';
+  const tb = el('tbody');
+  for (const s of plan.setups) {
+    const tr = el('tr'), c0 = el('td');
+    c0.append(el('b', s.side === 'buy' ? 'up' : 'down', (s.side === 'buy' ? 'BUY · ' : 'SELL · ') + s.name), el('br'), el('span', 'muted small', s.when));
+    const [cls, txt] = status(s, plan), st = el('td'); st.append(el('span', 'st ' + cls, txt));
+    tr.append(c0, el('td', null, `${fmt(s.entry[0])}-${fmt(s.entry[1])}`), el('td', 'down', fmt(s.stop)),
+      el('td', 'up', s.targets.map(fmt).join(' / ')), st);
+    tb.append(tr);
+  }
+  t.append(tb); wrap.append(t); return wrap;
+}
+
+function planCard(plan) {
+  const c = el('article', 'plan card'); c.id = 'plan-' + plan.id;
+  const d = new Date(plan.date + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
+  c.append(el('p', 'kicker', `${plan.type === 'daily' ? 'Daily plan' : 'Weekly plan'} · ${d} · ${plan.chart} chart`));
+  c.append(el('h3', null, plan.title));
+  const meta = el('div', 'meta');
+  meta.append(el('span', null, plan.type === 'daily' ? `Valid for ${plan.valid[0]}` : `Valid ${plan.valid[0]} to ${plan.valid[1]}`));
+  if (plan.page) { const a = el('a', null, 'Full write-up →'); a.href = plan.page; meta.append(a); }
+  c.append(meta, el('p', null, plan.summary));
+  c.append(el('h4', null, 'Trade setups'), setupTable(plan));
+  const lv = el('div', 'lv');
+  for (const l of plan.levels) {
+    const b = el('div', 'card'); if (PRICE != null && Math.abs(PRICE - l.price) <= 6) b.classList.add('near');
+    b.append(el('b', null, fmt(l.price)), el('span', 'muted small', l.name)); lv.append(b);
+  }
+  c.append(el('h4', null, 'Key levels'), lv);
+  if (plan.review) {
+    const ul = el('ul', 'rv');
+    for (const r of plan.review) {
+      const li = el('li'); li.append(el('b', r.ok ? 'up' : null, (r.ok ? '✔ ' : '• ') + r.level + ': ' + r.status), document.createTextNode(' · ' + r.note)); ul.append(li);
+    }
+    c.append(el('h4', null, 'How the weekly levels played'), ul);
+  }
+  if (plan.events?.length) {
+    const ul = el('ul', 'rv'); for (const e of plan.events) ul.append(el('li', null, '• ' + e));
+    c.append(el('h4', null, 'News to watch (UAE time)'), ul);
+  }
+  if (plan.video) {
+    const row = el('div', plan.short ? 'vrow' : ''), v = el('div', 'video card');
+    v.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${plan.video}" title="${plan.title.replace(/"/g, '')}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+    row.append(v);
+    if (plan.short) { const s = el('div', 'video vshort card'); s.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${plan.short}" title="Short" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`; row.append(s); }
+    c.append(el('h4', null, 'Watch the analysis'), row);
+  }
+  if (plan.images?.length) {
+    const g = el('div', 'shots');
+    for (const im of plan.images) {
+      const f = el('figure'), i = el('img'); i.src = im.src; i.loading = 'lazy'; i.width = 1280; i.height = 720; i.alt = im.cap;
+      f.append(i, el('figcaption', null, im.cap)); g.append(f);
+    }
+    c.append(el('h4', null, 'Charts'), g);
+  }
+  return c;
+}
+
+function renderPlans() {
+  const box = $('#plans'); box.replaceChildren();
+  const ps = plansOn(sel).sort((a, b) => (a.type === 'daily' ? -1 : 1));
+  const d = new Date(sel + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
+  box.append(el('h2', null, d));
+  const evs = EVENTS.filter((e) => e.day === sel);
+  if (evs.length) box.append(el('p', 'muted', 'US news this day: ' + evs.map((e) => `${e.title} (${e.time})`).join(' · ')));
+  if (!ps.length) { box.append(el('p', 'muted', 'No plan for this date. Plans are published on trading days; pick a highlighted date.')); return; }
+  for (const p of ps) box.append(planCard(p));
+}
+
+function select(day) {
+  sel = day; history.replaceState(null, '', '#' + day);
+  view = [Number(day.slice(0, 4)), Number(day.slice(5, 7)) - 1];
+  renderCal(); renderPlans();
+}
+
+(async () => {
+  const get = async (u) => { try { const r = await fetch(u + '?v=' + Date.now()); return r.ok ? r.json() : null; } catch { return null; } };
+  const [pl, wk, news, mk] = await Promise.all([get('plans/plans.json'), get('data/this_week.json'), get('data/news.json'), get('data/market.json')]);
+  PLANS = pl?.plans ?? [];
+  const g = news?.gold, mrow = mk?.rows?.at(-1);
+  if (g?.price) { PRICE = g.price; $('#live-at').textContent = 'COMEX gold futures · ' + uaeTime.format(new Date(g.at)) + ' UAE'; }
+  else if (mrow?.price) { PRICE = mrow.price; $('#live-at').textContent = 'COMEX gold futures · daily close ' + mrow.as_of; }
+  $('#live').textContent = PRICE != null ? '$' + fmt(PRICE) : 'n/a';
+  EVENTS = (wk?.rows ?? []).filter((e) => e.impact === 'High' || e.impact === 'Medium').map((e) => {
+    const dt = new Date(e.date);
+    return {day: uaeDay(dt), impact: e.impact, title: e.title, time: uaeTime.format(dt).split(', ').pop(),
+      short: e.title.replace('Federal Funds Rate', 'Fed decision').replace('Consumer Price Index', 'CPI').slice(0, 22)};
+  });
+  const tp = plansOn(TODAY);
+  const daily = tp.find((p) => p.type === 'daily');
+  $('#today-plan').textContent = daily ? 'Daily plan ready' : tp.length ? 'Weekly plan active' : 'No plan today';
+  $('#today-note').textContent = daily ? daily.setups.map((s) => `${s.side === 'buy' ? 'Buy' : 'Sell'} ${fmt(s.entry[0])}-${fmt(s.entry[1])}`).slice(0, 2).join(' · ') : 'Pick a date below';
+  const hash = location.hash.slice(1);
+  const latest = PLANS.map((p) => p.date).sort().at(-1);
+  select(/^\d{4}-\d{2}-\d{2}$/.test(hash) ? hash : (plansOn(TODAY).length ? TODAY : latest ?? TODAY));
+  $('#prev').onclick = () => { view = view[1] === 0 ? [view[0] - 1, 11] : [view[0], view[1] - 1]; renderCal(); };
+  $('#next').onclick = () => { view = view[1] === 11 ? [view[0] + 1, 0] : [view[0], view[1] + 1]; renderCal(); };
+})();
+</script>
+</body>
+</html>
