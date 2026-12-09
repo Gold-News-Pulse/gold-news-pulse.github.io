@@ -1,7 +1,6 @@
 event,name,release_date,actual,surprise_z,gold_1d,gold_2d,last_12m
-CLAIMS,Initial Jobless Claims,2021-12-09,206000.0,1.192,-0.493,-0.039,False
-CORE_CPI,Core CPI m/m,2021-12-10,0.617,0.972,0.456,0.653,False
 CPI,CPI m/m,2021-12-10,0.857,1.855,0.456,0.653,False
+CORE_CPI,Core CPI m/m,2021-12-10,0.617,0.972,0.456,0.653,False
 PPI,PPI m/m,2021-12-14,1.1,1.333,-0.895,-1.331,False
 RETAIL,Retail Sales m/m,2021-12-15,1.125,-0.023,-0.44,1.461,False
 CLAIMS,Initial Jobless Claims,2021-12-16,227000.0,-0.069,1.91,2.29,False
@@ -22,8 +21,8 @@ CORE_PCE,Core PCE m/m,2022-01-28,0.55,1.226,-0.457,0.106,False
 CLAIMS,Initial Jobless Claims,2022-02-03,231000.0,0.424,-0.342,-0.138,False
 UNEMP,Unemployment Rate,2022-02-04,4.0,-0.042,0.205,0.981,False
 NFP,Non-Farm Payrolls,2022-02-04,190.0,-0.368,0.205,0.981,False
-CLAIMS,Initial Jobless Claims,2022-02-10,210000.0,1.312,0.044,0.299,False
 CPI,CPI m/m,2022-02-10,0.605,0.14,0.044,0.299,False
+CLAIMS,Initial Jobless Claims,2022-02-10,210000.0,1.312,0.044,0.299,False
 CORE_CPI,Core CPI m/m,2022-02-10,0.553,0.454,0.044,0.299,False
 PPI,PPI m/m,2022-02-15,0.959,0.48,-0.706,0.112,False
 RETAIL,Retail Sales m/m,2022-02-16,1.992,0.238,0.824,2.467,False
@@ -34,17 +33,17 @@ CLAIMS,Initial Jobless Claims,2022-03-03,208000.0,0.679,0.707,2.305,False
 NFP,Non-Farm Payrolls,2022-03-04,819.0,0.197,1.586,3.099,False
 UNEMP,Unemployment Rate,2022-03-04,3.9,0.043,1.586,3.099,False
 CPI,CPI m/m,2022-03-10,0.693,0.455,0.614,-0.161,False
-CLAIMS,Initial Jobless Claims,2022-03-10,222000.0,-0.122,0.614,-0.161,False
 CORE_CPI,Core CPI m/m,2022-03-10,0.529,0.164,0.614,-0.161,False
+CLAIMS,Initial Jobless Claims,2022-03-10,222000.0,-0.122,0.614,-0.161,False
 PPI,PPI m/m,2022-03-15,0.93,0.403,-1.586,-2.632,False
-RETAIL,Retail Sales m/m,2022-03-16,1.056,-0.012,-1.062,0.7,False
 FOMC,FOMC Rate Decision,2022-03-16,0.5,1.0,-1.062,0.7,False
+RETAIL,Retail Sales m/m,2022-03-16,1.056,-0.012,-1.062,0.7,False
 CLAIMS,Initial Jobless Claims,2022-03-17,217000.0,0.209,1.781,1.053,False
 CLAIMS,Initial Jobless Claims,2022-03-24,207000.0,0.478,1.285,0.872,False
-CORE_PCE,Core PCE m/m,2022-03-31,0.483,0.403,0.812,-0.507,False
 CLAIMS,Initial Jobless Claims,2022-03-31,214000.0,-0.023,0.812,-0.507,False
-NFP,Non-Farm Payrolls,2022-04-01,490.0,-0.117,-1.308,-0.78,False
+CORE_PCE,Core PCE m/m,2022-03-31,0.483,0.403,0.812,-0.507,False
 UNEMP,Unemployment Rate,2022-04-01,3.7,0.087,-1.308,-0.78,False
+NFP,Non-Farm Payrolls,2022-04-01,490.0,-0.117,-1.308,-0.78,False
 CLAIMS,Initial Jobless Claims,2022-04-07,214000.0,0.051,0.764,1.17,False
 CORE_CPI,Core CPI m/m,2022-04-12,0.272,-1.127,1.432,1.874,False
 CPI,CPI m/m,2022-04-12,1.116,2.63,1.432,1.874,False
@@ -56,8 +55,8 @@ CLAIMS,Initial Jobless Claims,2022-04-28,209000.0,0.254,0.138,1.218,False
 CORE_PCE,Core PCE m/m,2022-04-29,0.396,-0.469,1.079,-1.465,False
 FOMC,FOMC Rate Decision,2022-05-04,1.0,1.0,-0.096,0.273,False
 CLAIMS,Initial Jobless Claims,2022-05-05,218000.0,-0.413,0.369,0.749,False
-UNEMP,Unemployment Rate,2022-05-06,3.7,-0.0,0.379,-0.912,False
 NFP,Non-Farm Payrolls,2022-05-06,308.0,-0.256,0.379,-0.912,False
+UNEMP,Unemployment Rate,2022-05-06,3.7,-0.0,0.379,-0.912,False
 CORE_CPI,Core CPI m/m,2022-05-11,0.504,-0.088,0.69,-0.891,False
 CPI,CPI m/m,2022-05-11,0.308,-2.049,0.69,-0.891,False
 PPI,PPI m/m,2022-05-12,0.537,-1.236,-1.57,-2.455,False
@@ -67,23 +66,23 @@ CLAIMS,Initial Jobless Claims,2022-05-19,225000.0,-1.071,1.393,1.443,False
 CLAIMS,Initial Jobless Claims,2022-05-26,211000.0,0.224,0.07,0.271,False
 CORE_PCE,Core PCE m/m,2022-05-27,0.329,-0.989,0.2,-0.265,False
 CLAIMS,Initial Jobless Claims,2022-06-02,199000.0,1.303,1.228,0.081,False
-UNEMP,Unemployment Rate,2022-06-03,3.6,0.166,-1.133,-1.48,False
 NFP,Non-Farm Payrolls,2022-06-03,301.0,-0.26,-1.133,-1.48,False
+UNEMP,Unemployment Rate,2022-06-03,3.6,0.166,-1.133,-1.48,False
 CLAIMS,Initial Jobless Claims,2022-06-09,213000.0,-0.265,-0.199,1.023,False
 CPI,CPI m/m,2022-06-10,0.948,1.273,1.225,-1.133,False
 CORE_CPI,Core CPI m/m,2022-06-10,0.533,0.145,1.225,-1.133,False
 PPI,PPI m/m,2022-06-14,0.9,0.053,-0.999,-0.666,False
-RETAIL,Retail Sales m/m,2022-06-15,-0.028,-0.253,0.336,2.007,False
 FOMC,FOMC Rate Decision,2022-06-15,1.75,1.0,0.336,2.007,False
+RETAIL,Retail Sales m/m,2022-06-15,-0.028,-0.253,0.336,2.007,False
 CLAIMS,Initial Jobless Claims,2022-06-16,211000.0,0.081,1.665,1.154,False
 CLAIMS,Initial Jobless Claims,2022-06-23,214000.0,-0.448,-0.468,-0.441,False
-CORE_PCE,Core PCE m/m,2022-06-30,0.347,-0.629,-0.561,-0.88,False
 CLAIMS,Initial Jobless Claims,2022-06-30,212000.0,-0.229,-0.561,-0.88,False
+CORE_PCE,Core PCE m/m,2022-06-30,0.347,-0.629,-0.561,-0.88,False
 CLAIMS,Initial Jobless Claims,2022-07-07,214000.0,-0.145,0.184,0.334,False
-UNEMP,Unemployment Rate,2022-07-08,3.6,-0.0,0.149,-0.46,False
 NFP,Non-Farm Payrolls,2022-07-08,434.0,-0.126,0.149,-0.46,False
-CPI,CPI m/m,2022-07-13,1.256,2.589,0.62,-1.102,False
+UNEMP,Unemployment Rate,2022-07-08,3.6,-0.0,0.149,-0.46,False
 CORE_CPI,Core CPI m/m,2022-07-13,0.68,0.842,0.62,-1.102,False
+CPI,CPI m/m,2022-07-13,1.256,2.589,0.62,-1.102,False
 CLAIMS,Initial Jobless Claims,2022-07-14,212000.0,0.079,-1.711,-1.838,False
 PPI,PPI m/m,2022-07-14,0.906,0.109,-1.711,-1.838,False
 RETAIL,Retail Sales m/m,2022-07-15,1.007,0.095,-0.129,0.258,False
@@ -96,21 +95,21 @@ UNEMP,Unemployment Rate,2022-08-05,3.5,0.244,-0.869,-0.094,False
 NFP,Non-Farm Payrolls,2022-08-05,714.0,0.157,-0.869,-0.094,False
 CORE_CPI,Core CPI m/m,2022-08-10,0.353,-0.569,0.077,-0.281,False
 CPI,CPI m/m,2022-08-10,-0.015,-3.221,0.077,-0.281,False
-PPI,PPI m/m,2022-08-11,-0.311,-3.599,-0.358,0.099,False
 CLAIMS,Initial Jobless Claims,2022-08-11,221000.0,-0.231,-0.358,0.099,False
+PPI,PPI m/m,2022-08-11,-0.311,-3.599,-0.358,0.099,False
 RETAIL,Retail Sales m/m,2022-08-17,-1.233,-0.726,-0.726,-1.034,False
 CLAIMS,Initial Jobless Claims,2022-08-18,220000.0,0.199,-0.31,-0.777,False
 CLAIMS,Initial Jobless Claims,2022-08-25,215000.0,1.124,0.562,-0.664,False
 CORE_PCE,Core PCE m/m,2022-08-26,0.337,-0.706,-1.219,-1.225,False
 CLAIMS,Initial Jobless Claims,2022-09-01,210000.0,1.609,-0.979,-0.209,False
-NFP,Non-Farm Payrolls,2022-09-02,290.0,-0.223,0.778,0.211,False
 UNEMP,Unemployment Rate,2022-09-02,3.6,-0.251,0.778,0.211,False
+NFP,Non-Farm Payrolls,2022-09-02,290.0,-0.223,0.778,0.211,False
 CLAIMS,Initial Jobless Claims,2022-09-08,203000.0,1.893,-0.44,0.046,False
 CPI,CPI m/m,2022-09-13,0.062,-2.079,-1.333,-1.81,False
 CORE_CPI,Core CPI m/m,2022-09-13,0.49,0.051,-1.333,-1.81,False
 PPI,PPI m/m,2022-09-14,-0.059,-1.883,-0.483,-2.335,False
-CLAIMS,Initial Jobless Claims,2022-09-15,195000.0,2.321,-1.861,-1.498,False
 RETAIL,Retail Sales m/m,2022-09-15,0.492,-0.104,-1.861,-1.498,False
+CLAIMS,Initial Jobless Claims,2022-09-15,195000.0,2.321,-1.861,-1.498,False
 FOMC,FOMC Rate Decision,2022-09-21,3.25,1.0,0.275,0.598,False
 CLAIMS,Initial Jobless Claims,2022-09-22,202000.0,0.465,0.322,-1.199,False
 CLAIMS,Initial Jobless Claims,2022-09-29,190000.0,1.547,-0.084,0.12,False
@@ -120,19 +119,19 @@ NFP,Non-Farm Payrolls,2022-10-07,220.0,-0.339,-0.668,-2.65,False
 UNEMP,Unemployment Rate,2022-10-07,3.5,0.417,-0.668,-2.65,False
 PPI,PPI m/m,2022-10-12,0.318,-0.771,-0.504,-0.534,False
 CLAIMS,Initial Jobless Claims,2022-10-13,207000.0,-1.116,-0.03,-1.705,False
-CPI,CPI m/m,2022-10-13,0.424,-0.709,-0.03,-1.705,False
 CORE_CPI,Core CPI m/m,2022-10-13,0.57,0.278,-0.03,-1.705,False
+CPI,CPI m/m,2022-10-13,0.424,-0.709,-0.03,-1.705,False
 RETAIL,Retail Sales m/m,2022-10-14,-0.291,-0.393,-1.676,-0.775,False
 CLAIMS,Initial Jobless Claims,2022-10-20,199000.0,0.171,0.159,1.352,False
 CLAIMS,Initial Jobless Claims,2022-10-27,202000.0,-0.26,-0.216,-1.462,False
 CORE_PCE,Core PCE m/m,2022-10-28,0.416,-0.179,-1.249,-1.495,False
 FOMC,FOMC Rate Decision,2022-11-02,4.0,1.0,0.018,-1.14,False
 CLAIMS,Initial Jobless Claims,2022-11-03,202000.0,0.088,-1.158,1.612,False
-UNEMP,Unemployment Rate,2022-11-04,3.6,-0.445,2.802,3.041,False
 NFP,Non-Farm Payrolls,2022-11-04,357.0,-0.178,2.802,3.041,False
-CLAIMS,Initial Jobless Claims,2022-11-10,204000.0,-0.191,2.334,3.25,False
+UNEMP,Unemployment Rate,2022-11-04,3.6,-0.445,2.802,3.041,False
 CPI,CPI m/m,2022-11-10,0.559,-0.291,2.334,3.25,False
 CORE_CPI,Core CPI m/m,2022-11-10,0.393,-0.651,2.334,3.25,False
+CLAIMS,Initial Jobless Claims,2022-11-10,204000.0,-0.191,2.334,3.25,False
 PPI,PPI m/m,2022-11-15,0.343,-0.681,-0.006,-0.062,False
 RETAIL,Retail Sales m/m,2022-11-16,0.885,0.079,-0.056,-0.777,False
 CLAIMS,Initial Jobless Claims,2022-11-17,210000.0,-1.048,-0.721,-1.205,False
@@ -143,22 +142,22 @@ UNEMP,Unemployment Rate,2022-12-02,3.6,-0.0,-0.309,-1.868,False
 NFP,Non-Farm Payrolls,2022-12-02,303.0,-0.231,-0.309,-1.868,False
 CLAIMS,Initial Jobless Claims,2022-12-08,209000.0,0.215,0.195,0.706,False
 PPI,PPI m/m,2022-12-09,0.34,-0.636,0.511,-0.511,False
-CORE_CPI,Core CPI m/m,2022-12-13,0.309,-0.894,1.852,1.473,False
 CPI,CPI m/m,2022-12-13,0.261,-1.053,1.852,1.473,False
+CORE_CPI,Core CPI m/m,2022-12-13,0.309,-0.894,1.852,1.473,False
 FOMC,FOMC Rate Decision,2022-12-14,4.5,1.0,-0.373,-2.065,False
-RETAIL,Retail Sales m/m,2022-12-15,-1.576,-0.826,-1.699,-1.017,False
 CLAIMS,Initial Jobless Claims,2022-12-15,209000.0,0.373,-1.699,-1.017,False
+RETAIL,Retail Sales m/m,2022-12-15,-1.576,-0.826,-1.699,-1.017,False
 CLAIMS,Initial Jobless Claims,2022-12-22,213000.0,-0.155,-1.649,-1.161,False
 CORE_PCE,Core PCE m/m,2022-12-23,0.287,-1.167,0.496,1.548,False
 CLAIMS,Initial Jobless Claims,2022-12-29,205000.0,0.621,0.562,0.573,False
 CLAIMS,Initial Jobless Claims,2023-01-05,205000.0,0.493,-0.99,0.576,False
-UNEMP,Unemployment Rate,2023-01-06,3.5,0.578,1.581,2.021,False
 NFP,Non-Farm Payrolls,2023-01-06,100.0,-0.547,1.581,2.021,False
-CORE_CPI,Core CPI m/m,2023-01-12,0.356,-0.554,1.059,2.278,False
+UNEMP,Unemployment Rate,2023-01-06,3.5,0.578,1.581,2.021,False
 CLAIMS,Initial Jobless Claims,2023-01-12,210000.0,-0.247,1.059,2.278,False
 CPI,CPI m/m,2023-01-12,0.015,-1.562,1.059,2.278,False
-RETAIL,Retail Sales m/m,2023-01-18,-1.235,-0.611,-0.152,0.733,False
+CORE_CPI,Core CPI m/m,2023-01-12,0.356,-0.554,1.059,2.278,False
 PPI,PPI m/m,2023-01-18,-0.33,-1.825,-0.152,0.733,False
+RETAIL,Retail Sales m/m,2023-01-18,-1.235,-0.611,-0.152,0.733,False
 CLAIMS,Initial Jobless Claims,2023-01-19,204000.0,0.535,0.886,1.112,False
 CLAIMS,Initial Jobless Claims,2023-01-26,204000.0,0.269,-0.649,-0.679,False
 CORE_PCE,Core PCE m/m,2023-01-27,0.346,-0.581,-0.031,-0.368,False
@@ -167,8 +166,8 @@ CLAIMS,Initial Jobless Claims,2023-02-02,200000.0,0.776,-0.618,-3.407,False
 UNEMP,Unemployment Rate,2023-02-03,3.5,-0.0,-2.807,-2.657,False
 NFP,Non-Farm Payrolls,2023-02-03,434.0,0.099,-2.807,-2.657,False
 CLAIMS,Initial Jobless Claims,2023-02-09,215000.0,-1.409,-0.645,-0.857,False
-CORE_CPI,Core CPI m/m,2023-02-14,0.414,-0.203,0.102,-0.977,False
 CPI,CPI m/m,2023-02-14,0.531,0.032,0.102,-0.977,False
+CORE_CPI,Core CPI m/m,2023-02-14,0.414,-0.203,0.102,-0.977,False
 RETAIL,Retail Sales m/m,2023-02-15,4.063,1.378,-1.078,-0.729,False
 CLAIMS,Initial Jobless Claims,2023-02-16,220000.0,-1.834,0.352,0.266,False
 PPI,PPI m/m,2023-02-16,0.362,-0.288,0.352,0.266,False
@@ -176,8 +175,8 @@ CLAIMS,Initial Jobless Claims,2023-02-23,217000.0,-0.896,-0.798,-1.325,False
 CORE_PCE,Core PCE m/m,2023-02-24,0.421,0.052,-0.531,-0.104,False
 CLAIMS,Initial Jobless Claims,2023-03-02,207000.0,0.778,-0.266,0.499,False
 CLAIMS,Initial Jobless Claims,2023-03-09,230000.0,-2.212,0.88,2.672,False
-NFP,Non-Farm Payrolls,2023-03-10,290.0,-0.204,1.777,4.464,False
 UNEMP,Unemployment Rate,2023-03-10,3.6,-0.591,1.777,4.464,False
+NFP,Non-Farm Payrolls,2023-03-10,290.0,-0.204,1.777,4.464,False
 CORE_CPI,Core CPI m/m,2023-03-14,0.489,0.167,-0.292,0.772,False
 CPI,CPI m/m,2023-03-14,0.343,-0.452,-0.292,0.772,False
 PPI,PPI m/m,2023-03-15,-0.048,-1.02,1.068,0.633,False
@@ -188,25 +187,25 @@ CLAIMS,Initial Jobless Claims,2023-03-23,230000.0,-1.639,2.375,1.754,False
 CLAIMS,Initial Jobless Claims,2023-03-30,234000.0,-1.701,0.681,0.107,False
 CORE_PCE,Core PCE m/m,2023-03-31,0.349,-0.398,-0.571,1.015,False
 CLAIMS,Initial Jobless Claims,2023-04-06,217000.0,1.71,-0.452,-1.562,False
-UNEMP,Unemployment Rate,2023-04-07,3.5,0.574,-1.115,-0.365,False
 NFP,Non-Farm Payrolls,2023-04-07,68.0,-0.621,-1.115,-0.365,False
+UNEMP,Unemployment Rate,2023-04-07,3.5,0.574,-1.115,-0.365,False
 CORE_CPI,Core CPI m/m,2023-04-12,0.337,-0.472,0.292,1.798,False
 CPI,CPI m/m,2023-04-12,0.123,-0.956,0.292,1.798,False
-PPI,PPI m/m,2023-04-13,-0.283,-1.332,1.501,-0.449,False
 CLAIMS,Initial Jobless Claims,2023-04-13,220000.0,0.756,1.501,-0.449,False
+PPI,PPI m/m,2023-04-13,-0.283,-1.332,1.501,-0.449,False
 RETAIL,Retail Sales m/m,2023-04-14,-1.436,-0.657,-1.922,-2.35,False
 CLAIMS,Initial Jobless Claims,2023-04-20,223000.0,0.289,0.588,-0.837,False
-GDP,GDP q/q (annualised),2023-04-27,3.4,0.43,0.15,0.155,False
 CLAIMS,Initial Jobless Claims,2023-04-27,209000.0,1.854,0.15,0.155,False
+GDP,GDP q/q (annualised),2023-04-27,3.4,0.43,0.15,0.155,False
 CORE_PCE,Core PCE m/m,2023-04-28,0.399,0.017,0.005,-0.34,False
 FOMC,FOMC Rate Decision,2023-05-03,5.25,1.0,0.677,1.601,False
 CLAIMS,Initial Jobless Claims,2023-05-04,213000.0,0.499,0.918,-0.599,False
-NFP,Non-Farm Payrolls,2023-05-05,241.0,-0.246,-1.503,-1.095,False
 UNEMP,Unemployment Rate,2023-05-05,3.4,0.574,-1.503,-1.095,False
+NFP,Non-Farm Payrolls,2023-05-05,241.0,-0.246,-1.503,-1.095,False
 CPI,CPI m/m,2023-05-10,0.339,-0.165,-0.284,-1.096,False
 CORE_CPI,Core CPI m/m,2023-05-10,0.455,0.009,-0.284,-1.096,False
-PPI,PPI m/m,2023-05-11,0.141,-0.163,-0.815,-0.849,False
 CLAIMS,Initial Jobless Claims,2023-05-11,223000.0,-0.797,-0.815,-0.849,False
+PPI,PPI m/m,2023-05-11,0.141,-0.163,-0.815,-0.849,False
 RETAIL,Retail Sales m/m,2023-05-16,0.582,0.341,-1.468,-1.869,False
 CLAIMS,Initial Jobless Claims,2023-05-18,225000.0,-1.001,-1.265,-0.166,False
 CLAIMS,Initial Jobless Claims,2023-05-25,227000.0,-1.168,-1.064,-1.033,False
@@ -215,8 +214,8 @@ CLAIMS,Initial Jobless Claims,2023-06-01,229000.0,-0.844,1.609,0.29,False
 NFP,Non-Farm Payrolls,2023-06-02,280.0,-0.139,-1.298,-1.062,False
 UNEMP,Unemployment Rate,2023-06-02,3.6,-1.158,-1.298,-1.062,False
 CLAIMS,Initial Jobless Claims,2023-06-08,252000.0,-3.125,1.031,0.96,False
-CPI,CPI m/m,2023-06-13,0.161,-0.658,-0.564,-0.041,False
 CORE_CPI,Core CPI m/m,2023-06-13,0.365,-0.423,-0.564,-0.041,False
+CPI,CPI m/m,2023-06-13,0.161,-0.658,-0.564,-0.041,False
 PPI,PPI m/m,2023-06-14,-0.227,-0.869,0.526,0.618,False
 RETAIL,Retail Sales m/m,2023-06-15,0.507,0.331,0.091,0.117,False
 CLAIMS,Initial Jobless Claims,2023-06-15,256000.0,-2.351,0.091,0.117,False
@@ -224,8 +223,8 @@ CLAIMS,Initial Jobless Claims,2023-06-22,259000.0,-1.741,-1.09,-0.787,False
 CLAIMS,Initial Jobless Claims,2023-06-29,236000.0,1.229,-0.224,0.375,False
 CORE_PCE,Core PCE m/m,2023-06-30,0.329,-0.563,0.6,0.605,False
 CLAIMS,Initial Jobless Claims,2023-07-06,248000.0,0.246,-0.607,0.28,False
-NFP,Non-Farm Payrolls,2023-07-07,225.0,-0.433,0.893,0.814,False
 UNEMP,Unemployment Rate,2023-07-07,3.6,-0.0,0.893,0.814,False
+NFP,Non-Farm Payrolls,2023-07-07,225.0,-0.433,0.893,0.814,False
 CPI,CPI m/m,2023-07-12,0.224,-0.314,1.27,1.378,False
 CORE_CPI,Core CPI m/m,2023-07-12,0.218,-1.189,1.27,1.378,False
 CLAIMS,Initial Jobless Claims,2023-07-13,230000.0,1.774,0.107,0.138,False
@@ -239,46 +238,46 @@ CORE_PCE,Core PCE m/m,2023-07-28,0.243,-1.334,0.756,1.275,False
 CLAIMS,Initial Jobless Claims,2023-08-03,238000.0,-0.28,-0.314,0.056,False
 UNEMP,Unemployment Rate,2023-08-04,3.5,0.569,0.371,0.061,False
 NFP,Non-Farm Payrolls,2023-08-04,163.0,-0.667,0.371,0.061,False
-CLAIMS,Initial Jobless Claims,2023-08-10,258000.0,-2.118,-0.087,-0.205,False
 CPI,CPI m/m,2023-08-10,0.196,-0.163,-0.087,-0.205,False
 CORE_CPI,Core CPI m/m,2023-08-10,0.207,-1.19,-0.087,-0.205,False
+CLAIMS,Initial Jobless Claims,2023-08-10,258000.0,-2.118,-0.087,-0.205,False
 PPI,PPI m/m,2023-08-11,0.559,1.17,-0.118,-0.251,False
 RETAIL,Retail Sales m/m,2023-08-15,-0.163,-0.093,-0.453,-0.808,False
 CLAIMS,Initial Jobless Claims,2023-08-17,248000.0,-0.683,-0.679,-0.612,False
 CLAIMS,Initial Jobless Claims,2023-08-24,240000.0,0.286,-0.051,-0.421,False
-CLAIMS,Initial Jobless Claims,2023-08-31,234000.0,0.928,-0.36,-0.299,False
 CORE_PCE,Core PCE m/m,2023-08-31,0.138,-2.05,-0.36,-0.299,False
-NFP,Non-Farm Payrolls,2023-09-01,218.0,-0.163,0.061,-0.677,False
+CLAIMS,Initial Jobless Claims,2023-08-31,234000.0,0.928,-0.36,-0.299,False
 UNEMP,Unemployment Rate,2023-09-01,3.7,-1.306,0.061,-0.677,False
+NFP,Non-Farm Payrolls,2023-09-01,218.0,-0.163,0.061,-0.677,False
 CLAIMS,Initial Jobless Claims,2023-09-07,225000.0,1.507,-0.087,-0.077,False
 CORE_CPI,Core CPI m/m,2023-09-13,0.201,-1.124,-0.134,-0.119,False
 CPI,CPI m/m,2023-09-13,0.484,0.613,-0.134,-0.119,False
-CLAIMS,Initial Jobless Claims,2023-09-14,225000.0,0.848,0.016,0.709,False
 PPI,PPI m/m,2023-09-14,0.653,1.198,0.016,0.709,False
+CLAIMS,Initial Jobless Claims,2023-09-14,225000.0,0.848,0.016,0.709,False
 RETAIL,Retail Sales m/m,2023-09-14,0.639,0.448,0.016,0.709,False
 CLAIMS,Initial Jobless Claims,2023-09-21,211000.0,1.44,-1.398,-1.093,False
 CLAIMS,Initial Jobless Claims,2023-09-28,216000.0,0.543,-0.65,-1.312,False
 CORE_PCE,Core PCE m/m,2023-09-29,0.123,-1.929,-0.665,-1.671,False
 CLAIMS,Initial Jobless Claims,2023-10-05,216000.0,0.227,-0.164,0.567,False
-NFP,Non-Farm Payrolls,2023-10-06,156.0,-0.47,0.732,1.774,False
 UNEMP,Unemployment Rate,2023-10-06,3.7,-0.0,0.732,1.774,False
+NFP,Non-Farm Payrolls,2023-10-06,156.0,-0.47,0.732,1.774,False
 PPI,PPI m/m,2023-10-11,0.235,0.162,0.64,0.411,False
-CORE_CPI,Core CPI m/m,2023-10-12,0.31,-0.309,-0.228,2.872,False
 CPI,CPI m/m,2023-10-12,0.39,0.241,-0.228,2.872,False
 CLAIMS,Initial Jobless Claims,2023-10-12,210000.0,0.489,-0.228,2.872,False
+CORE_CPI,Core CPI m/m,2023-10-12,0.31,-0.309,-0.228,2.872,False
 RETAIL,Retail Sales m/m,2023-10-17,0.519,0.343,0.072,1.758,False
 CLAIMS,Initial Jobless Claims,2023-10-19,200000.0,0.941,0.62,1.326,False
-CLAIMS,Initial Jobless Claims,2023-10-26,214000.0,-0.245,0.125,0.18,False
 GDP,GDP q/q (annualised),2023-10-26,4.5,0.384,0.125,0.18,False
+CLAIMS,Initial Jobless Claims,2023-10-26,214000.0,-0.245,0.125,0.18,False
 CORE_PCE,Core PCE m/m,2023-10-27,0.327,0.106,0.055,0.411,False
 CLAIMS,Initial Jobless Claims,2023-11-02,217000.0,-0.491,0.302,0.589,False
-UNEMP,Unemployment Rate,2023-11-03,3.9,-1.449,0.286,-0.246,False
 NFP,Non-Farm Payrolls,2023-11-03,159.0,-0.424,0.286,-0.246,False
+UNEMP,Unemployment Rate,2023-11-03,3.9,-1.449,0.286,-0.246,False
 CLAIMS,Initial Jobless Claims,2023-11-09,216000.0,-0.404,0.613,-1.027,False
-CPI,CPI m/m,2023-11-14,0.137,-0.469,0.836,0.723,False
 CORE_CPI,Core CPI m/m,2023-11-14,0.296,-0.262,0.836,0.723,False
-RETAIL,Retail Sales m/m,2023-11-15,-0.489,-0.475,-0.112,1.058,False
+CPI,CPI m/m,2023-11-14,0.137,-0.469,0.836,0.723,False
 PPI,PPI m/m,2023-11-15,-0.347,-1.03,-0.112,1.058,False
+RETAIL,Retail Sales m/m,2023-11-15,-0.489,-0.475,-0.112,1.058,False
 CLAIMS,Initial Jobless Claims,2023-11-16,230000.0,-1.292,1.171,1.039,False
 CLAIMS,Initial Jobless Claims,2023-11-22,213000.0,0.429,-0.44,-0.415,False
 CLAIMS,Initial Jobless Claims,2023-11-30,213000.0,0.445,-0.44,2.081,False
@@ -297,18 +296,18 @@ CLAIMS,Initial Jobless Claims,2023-12-28,212000.0,-0.172,-0.459,-1.018,False
 CLAIMS,Initial Jobless Claims,2024-01-04,200000.0,0.87,0.352,0.343,False
 UNEMP,Unemployment Rate,2024-01-05,3.8,-0.807,-0.01,-0.805,False
 NFP,Non-Farm Payrolls,2024-01-05,154.0,-0.336,-0.01,-0.805,False
-CPI,CPI m/m,2024-01-11,0.192,-0.205,-0.424,1.174,False
 CORE_CPI,Core CPI m/m,2024-01-11,0.257,-0.581,-0.424,1.174,False
 CLAIMS,Initial Jobless Claims,2024-01-11,201000.0,0.452,-0.424,1.174,False
+CPI,CPI m/m,2024-01-11,0.192,-0.205,-0.424,1.174,False
 PPI,PPI m/m,2024-01-12,-0.119,-0.398,1.605,0.545,False
 RETAIL,Retail Sales m/m,2024-01-17,0.082,-0.041,-1.167,-0.424,False
 CLAIMS,Initial Jobless Claims,2024-01-18,195000.0,0.95,0.753,1.136,False
-CLAIMS,Initial Jobless Claims,2024-01-25,224000.0,-1.988,0.089,0.064,False
 GDP,GDP q/q (annualised),2024-01-25,3.6,0.091,0.089,0.064,False
+CLAIMS,Initial Jobless Claims,2024-01-25,224000.0,-1.988,0.089,0.064,False
 CORE_PCE,Core PCE m/m,2024-01-26,0.14,-1.334,-0.025,0.377,False
 CLAIMS,Initial Jobless Claims,2024-02-01,226000.0,-1.976,1.108,0.259,False
-NFP,Non-Farm Payrolls,2024-02-02,175.0,-0.232,-0.84,-1.362,False
 UNEMP,Unemployment Rate,2024-02-02,3.7,0.835,-0.84,-1.362,False
+NFP,Non-Farm Payrolls,2024-02-02,175.0,-0.232,-0.84,-1.362,False
 CLAIMS,Initial Jobless Claims,2024-02-08,213000.0,-0.13,-0.185,-0.634,False
 CORE_CPI,Core CPI m/m,2024-02-13,0.359,0.348,-1.269,-1.412,False
 CPI,CPI m/m,2024-02-13,0.31,0.12,-1.269,-1.412,False
@@ -319,21 +318,21 @@ CLAIMS,Initial Jobless Claims,2024-02-22,202000.0,1.494,-0.177,0.742,False
 CLAIMS,Initial Jobless Claims,2024-02-29,212000.0,0.134,0.587,2.595,False
 CORE_PCE,Core PCE m/m,2024-02-29,0.42,1.574,0.587,2.595,False
 CLAIMS,Initial Jobless Claims,2024-03-07,213000.0,-0.272,0.324,1.265,False
-UNEMP,Unemployment Rate,2024-03-08,3.9,-1.679,0.938,1.081,False
 NFP,Non-Farm Payrolls,2024-03-08,206.0,0.132,0.938,1.081,False
+UNEMP,Unemployment Rate,2024-03-08,3.9,-1.679,0.938,1.081,False
 CPI,CPI m/m,2024-03-12,0.41,0.495,-1.028,-0.356,False
 CORE_CPI,Core CPI m/m,2024-03-12,0.396,0.754,-1.028,-0.356,False
-PPI,PPI m/m,2024-03-14,0.547,0.981,-0.61,-0.885,False
-CLAIMS,Initial Jobless Claims,2024-03-14,213000.0,-0.29,-0.61,-0.885,False
 RETAIL,Retail Sales m/m,2024-03-14,0.608,0.621,-0.61,-0.885,False
+CLAIMS,Initial Jobless Claims,2024-03-14,213000.0,-0.29,-0.61,-0.885,False
+PPI,PPI m/m,2024-03-14,0.547,0.981,-0.61,-0.885,False
 CLAIMS,Initial Jobless Claims,2024-03-21,213000.0,-0.292,1.097,-0.046,False
 CLAIMS,Initial Jobless Claims,2024-03-28,214000.0,-0.121,1.223,3.036,False
 CORE_PCE,Core PCE m/m,2024-03-29,0.304,0.379,1.79,2.904,False
 CLAIMS,Initial Jobless Claims,2024-04-04,223000.0,-0.956,-0.281,1.313,False
-UNEMP,Unemployment Rate,2024-04-05,3.9,-0.0,1.598,1.841,False
 NFP,Non-Farm Payrolls,2024-04-05,228.0,0.392,1.598,1.841,False
-CPI,CPI m/m,2024-04-10,0.443,0.579,-0.593,0.436,False
+UNEMP,Unemployment Rate,2024-04-05,3.9,-0.0,1.598,1.841,False
 CORE_CPI,Core CPI m/m,2024-04-10,0.389,0.747,-0.593,0.436,False
+CPI,CPI m/m,2024-04-10,0.443,0.579,-0.593,0.436,False
 CLAIMS,Initial Jobless Claims,2024-04-11,213000.0,0.276,1.035,1.094,False
 PPI,PPI m/m,2024-04-11,0.115,-0.032,1.035,1.094,False
 RETAIL,Retail Sales m/m,2024-04-15,-0.044,-0.036,0.375,1.419,False
@@ -354,12 +353,12 @@ CLAIMS,Initial Jobless Claims,2024-05-23,216000.0,0.099,-2.328,-2.441,False
 CLAIMS,Initial Jobless Claims,2024-05-30,220000.0,-0.123,0.073,-0.782,False
 CORE_PCE,Core PCE m/m,2024-05-31,0.193,-0.596,-0.854,1.127,False
 CLAIMS,Initial Jobless Claims,2024-06-06,227000.0,-0.521,0.648,-2.126,False
-NFP,Non-Farm Payrolls,2024-06-07,78.0,-0.855,-2.756,-2.673,False
 UNEMP,Unemployment Rate,2024-06-07,3.9,-0.0,-2.756,-2.673,False
+NFP,Non-Farm Payrolls,2024-06-07,78.0,-0.855,-2.756,-2.673,False
 CORE_CPI,Core CPI m/m,2024-06-12,0.14,-1.513,1.212,-0.37,False
 CPI,CPI m/m,2024-06-12,0.049,-0.774,1.212,-0.37,False
-CLAIMS,Initial Jobless Claims,2024-06-13,240000.0,-1.952,-1.563,-0.242,False
 PPI,PPI m/m,2024-06-13,0.019,-0.382,-1.563,-0.242,False
+CLAIMS,Initial Jobless Claims,2024-06-13,240000.0,-1.952,-1.563,-0.242,False
 RETAIL,Retail Sales m/m,2024-06-18,0.421,0.277,0.769,1.717,False
 CLAIMS,Initial Jobless Claims,2024-06-20,236000.0,-1.001,0.942,-0.669,False
 CLAIMS,Initial Jobless Claims,2024-06-27,233000.0,-0.224,1.012,1.141,False
@@ -367,9 +366,9 @@ CORE_PCE,Core PCE m/m,2024-06-28,0.126,-1.129,0.128,0.098,False
 CLAIMS,Initial Jobless Claims,2024-07-03,238000.0,-0.404,1.543,2.756,False
 UNEMP,Unemployment Rate,2024-07-05,4.1,-1.733,1.194,-0.249,False
 NFP,Non-Farm Payrolls,2024-07-05,87.0,-0.675,1.194,-0.249,False
+CORE_CPI,Core CPI m/m,2024-07-11,0.093,-1.777,1.773,1.723,False
 CPI,CPI m/m,2024-07-11,-0.042,-1.092,1.773,1.723,False
 CLAIMS,Initial Jobless Claims,2024-07-11,223000.0,1.453,1.773,1.723,False
-CORE_CPI,Core CPI m/m,2024-07-11,0.093,-1.777,1.773,1.723,False
 PPI,PPI m/m,2024-07-12,0.447,0.523,-0.05,0.289,False
 RETAIL,Retail Sales m/m,2024-07-16,-0.242,-0.248,1.602,1.276,False
 CLAIMS,Initial Jobless Claims,2024-07-18,241000.0,-0.915,-0.142,-2.472,False
@@ -381,20 +380,20 @@ UNEMP,Unemployment Rate,2024-08-02,4.2,-0.823,-0.443,-1.467,False
 NFP,Non-Farm Payrolls,2024-08-02,53.0,-0.878,-0.443,-1.467,False
 CLAIMS,Initial Jobless Claims,2024-08-08,234000.0,0.37,1.27,1.686,False
 PPI,PPI m/m,2024-08-13,0.037,-0.456,0.152,-0.97,False
-CPI,CPI m/m,2024-08-14,0.168,-0.316,-1.121,-0.614,False
 CORE_CPI,Core CPI m/m,2024-08-14,0.173,-1.018,-1.121,-0.614,False
-CLAIMS,Initial Jobless Claims,2024-08-15,228000.0,1.525,0.512,2.343,False
+CPI,CPI m/m,2024-08-14,0.168,-0.316,-1.121,-0.614,False
 RETAIL,Retail Sales m/m,2024-08-15,1.144,0.9,0.512,2.343,False
+CLAIMS,Initial Jobless Claims,2024-08-15,228000.0,1.525,0.512,2.343,False
 CLAIMS,Initial Jobless Claims,2024-08-22,232000.0,0.565,-1.209,-0.047,False
 CLAIMS,Initial Jobless Claims,2024-08-29,232000.0,0.41,0.887,-0.402,False
 CORE_PCE,Core PCE m/m,2024-08-30,0.167,-0.642,-1.277,-1.457,False
 CLAIMS,Initial Jobless Claims,2024-09-05,227000.0,0.522,0.677,-0.055,False
 UNEMP,Unemployment Rate,2024-09-06,4.2,-0.0,-0.727,-0.409,False
 NFP,Non-Farm Payrolls,2024-09-06,9.0,-1.371,-0.727,-0.409,False
-CPI,CPI m/m,2024-09-11,0.157,-0.404,-0.028,1.475,False
 CORE_CPI,Core CPI m/m,2024-09-11,0.254,-0.122,-0.028,1.475,False
-PPI,PPI m/m,2024-09-12,0.336,0.337,1.503,2.686,False
+CPI,CPI m/m,2024-09-11,0.157,-0.404,-0.028,1.475,False
 CLAIMS,Initial Jobless Claims,2024-09-12,227000.0,0.315,1.503,2.686,False
+PPI,PPI m/m,2024-09-12,0.336,0.337,1.503,2.686,False
 RETAIL,Retail Sales m/m,2024-09-17,-0.444,-0.469,-0.632,-0.395,False
 FOMC,FOMC Rate Decision,2024-09-18,5.0,-1.0,0.239,0.856,False
 CLAIMS,Initial Jobless Claims,2024-09-19,223000.0,0.741,0.616,1.832,False
@@ -403,22 +402,22 @@ CORE_PCE,Core PCE m/m,2024-09-27,0.214,-0.179,-0.994,-1.317,False
 CLAIMS,Initial Jobless Claims,2024-10-03,227000.0,-0.283,0.356,-0.071,False
 UNEMP,Unemployment Rate,2024-10-04,4.1,0.841,-0.425,-0.493,False
 NFP,Non-Farm Payrolls,2024-10-04,155.0,0.326,-0.425,-0.493,False
-CPI,CPI m/m,2024-10-10,0.213,-0.008,0.506,1.915,False
-CLAIMS,Initial Jobless Claims,2024-10-10,258000.0,-3.814,0.506,1.915,False
 CORE_CPI,Core CPI m/m,2024-10-10,0.307,0.404,0.506,1.915,False
+CLAIMS,Initial Jobless Claims,2024-10-10,258000.0,-3.814,0.506,1.915,False
+CPI,CPI m/m,2024-10-10,0.213,-0.008,0.506,1.915,False
 PPI,PPI m/m,2024-10-11,0.271,0.257,1.402,0.996,False
-RETAIL,Retail Sales m/m,2024-10-17,0.796,0.617,0.602,1.438,False
 CLAIMS,Initial Jobless Claims,2024-10-17,241000.0,-0.807,0.602,1.438,False
+RETAIL,Retail Sales m/m,2024-10-17,0.796,0.617,0.602,1.438,False
 CLAIMS,Initial Jobless Claims,2024-10-24,227000.0,0.911,0.714,0.923,False
 GDP,GDP q/q (annualised),2024-10-30,3.2,-0.019,0.708,-1.143,False
-CORE_PCE,Core PCE m/m,2024-10-31,0.266,0.295,-1.839,-1.842,False
 CLAIMS,Initial Jobless Claims,2024-10-31,219000.0,1.846,-1.839,-1.842,False
+CORE_PCE,Core PCE m/m,2024-10-31,0.266,0.295,-1.839,-1.842,False
 NFP,Non-Farm Payrolls,2024-11-01,33.0,-1.041,-0.004,-0.113,False
 UNEMP,Unemployment Rate,2024-11-01,4.1,-0.0,-0.004,-0.113,False
-CLAIMS,Initial Jobless Claims,2024-11-07,221000.0,1.359,1.102,0.691,False
 FOMC,FOMC Rate Decision,2024-11-07,4.75,-1.0,1.102,0.691,False
-CPI,CPI m/m,2024-11-13,0.286,0.469,-0.76,-1.282,False
+CLAIMS,Initial Jobless Claims,2024-11-07,221000.0,1.359,1.102,0.691,False
 CORE_CPI,Core CPI m/m,2024-11-13,0.311,0.461,-0.76,-1.282,False
+CPI,CPI m/m,2024-11-13,0.286,0.469,-0.76,-1.282,False
 CLAIMS,Initial Jobless Claims,2024-11-14,218000.0,0.769,-0.526,-0.634,False
 PPI,PPI m/m,2024-11-14,0.337,0.426,-0.526,-0.634,False
 RETAIL,Retail Sales m/m,2024-11-15,0.858,0.651,-0.109,1.621,False
@@ -426,8 +425,8 @@ CLAIMS,Initial Jobless Claims,2024-11-21,216000.0,0.443,0.875,2.282,False
 CLAIMS,Initial Jobless Claims,2024-11-27,219000.0,-0.042,0.71,1.362,False
 CORE_PCE,Core PCE m/m,2024-11-27,0.287,0.574,0.71,1.362,False
 CLAIMS,Initial Jobless Claims,2024-12-05,222000.0,-0.314,-1.039,-0.62,False
-UNEMP,Unemployment Rate,2024-12-06,4.2,-0.848,0.423,1.412,False
 NFP,Non-Farm Payrolls,2024-12-06,134.0,0.227,0.423,1.412,False
+UNEMP,Unemployment Rate,2024-12-06,4.2,-0.848,0.423,1.412,False
 CPI,CPI m/m,2024-12-11,0.284,0.385,1.409,-0.331,False
 CORE_CPI,Core CPI m/m,2024-12-11,0.288,0.183,1.409,-0.331,False
 PPI,PPI m/m,2024-12-12,0.105,-0.347,-1.716,-2.935,False
@@ -442,13 +441,13 @@ CLAIMS,Initial Jobless Claims,2025-01-08,206000.0,1.458,0.263,0.953,False
 UNEMP,Unemployment Rate,2025-01-10,4.1,0.841,0.899,-0.453,False
 NFP,Non-Farm Payrolls,2025-01-10,237.0,1.373,0.899,-0.453,False
 PPI,PPI m/m,2025-01-14,0.413,0.474,0.138,1.463,False
-CPI,CPI m/m,2025-01-15,0.34,0.644,1.323,2.558,False
 CORE_CPI,Core CPI m/m,2025-01-15,0.187,-0.934,1.323,2.558,False
-CLAIMS,Initial Jobless Claims,2025-01-16,219000.0,-0.359,1.218,1.137,False
+CPI,CPI m/m,2025-01-15,0.34,0.644,1.323,2.558,False
 RETAIL,Retail Sales m/m,2025-01-16,0.887,0.564,1.218,1.137,False
+CLAIMS,Initial Jobless Claims,2025-01-16,219000.0,-0.359,1.218,1.137,False
 CLAIMS,Initial Jobless Claims,2025-01-23,223000.0,-0.786,-0.213,0.289,False
-GDP,GDP q/q (annualised),2025-01-30,2.4,-0.146,1.921,1.542,False
 CLAIMS,Initial Jobless Claims,2025-01-30,212000.0,0.256,1.921,1.542,False
+GDP,GDP q/q (annualised),2025-01-30,2.4,-0.146,1.921,1.542,False
 CORE_PCE,Core PCE m/m,2025-01-31,0.169,-0.73,-0.372,1.208,False
 CLAIMS,Initial Jobless Claims,2025-02-06,220000.0,-0.434,-0.563,-0.187,False
 NFP,Non-Farm Payrolls,2025-02-07,-48.0,-2.052,0.379,2.006,False
@@ -462,10 +461,10 @@ CLAIMS,Initial Jobless Claims,2025-02-20,223000.0,-0.453,0.681,0.582,False
 CLAIMS,Initial Jobless Claims,2025-02-27,241000.0,-1.996,-1.184,-2.801,False
 CORE_PCE,Core PCE m/m,2025-02-28,0.331,0.992,-1.637,0.18,False
 CLAIMS,Initial Jobless Claims,2025-03-06,224000.0,0.079,0.021,-0.407,False
-NFP,Non-Farm Payrolls,2025-03-07,42.0,-0.746,-0.427,-0.929,False
 UNEMP,Unemployment Rate,2025-03-07,4.2,-1.646,-0.427,-0.929,False
-CPI,CPI m/m,2025-03-12,0.225,-0.131,0.887,2.41,False
+NFP,Non-Farm Payrolls,2025-03-07,42.0,-0.746,-0.427,-0.929,False
 CORE_CPI,Core CPI m/m,2025-03-12,0.255,-0.151,0.887,2.41,False
+CPI,CPI m/m,2025-03-12,0.225,-0.131,0.887,2.41,False
 PPI,PPI m/m,2025-03-13,0.174,-0.415,1.51,1.843,False
 CLAIMS,Initial Jobless Claims,2025-03-13,222000.0,0.318,1.51,1.843,False
 RETAIL,Retail Sales m/m,2025-03-17,-0.478,-0.988,0.167,1.323,False
@@ -473,10 +472,10 @@ CLAIMS,Initial Jobless Claims,2025-03-20,225000.0,0.199,0.085,-0.651,False
 CLAIMS,Initial Jobless Claims,2025-03-27,224000.0,0.319,1.274,2.117,False
 CORE_PCE,Core PCE m/m,2025-03-28,0.315,0.869,0.833,2.019,False
 CLAIMS,Initial Jobless Claims,2025-04-03,220000.0,0.363,-1.405,-4.131,False
-UNEMP,Unemployment Rate,2025-04-04,4.2,-0.0,-2.765,-4.744,False
 NFP,Non-Farm Payrolls,2025-04-04,67.0,-0.275,-2.765,-4.744,False
-CLAIMS,Initial Jobless Claims,2025-04-10,223000.0,-0.025,3.186,5.365,False
+UNEMP,Unemployment Rate,2025-04-04,4.2,-0.0,-2.765,-4.744,False
 CPI,CPI m/m,2025-04-10,0.033,-1.259,3.186,5.365,False
+CLAIMS,Initial Jobless Claims,2025-04-10,223000.0,-0.025,3.186,5.365,False
 CORE_CPI,Core CPI m/m,2025-04-10,0.069,-1.946,3.186,5.365,False
 PPI,PPI m/m,2025-04-11,-0.12,-1.288,2.112,1.536,False
 RETAIL,Retail Sales m/m,2025-04-16,1.606,1.891,3.271,2.716,False
@@ -485,46 +484,46 @@ CLAIMS,Initial Jobless Claims,2025-04-24,224000.0,-0.322,1.654,0.131,False
 GDP,GDP q/q (annualised),2025-04-30,0.1,-0.702,-0.435,-3.342,False
 CORE_PCE,Core PCE m/m,2025-04-30,0.114,-1.185,-0.435,-3.342,False
 CLAIMS,Initial Jobless Claims,2025-05-01,239000.0,-2.038,-2.919,-2.284,False
-UNEMP,Unemployment Rate,2025-05-02,4.2,-0.0,0.655,3.107,False
 NFP,Non-Farm Payrolls,2025-05-02,108.0,0.478,0.655,3.107,False
+UNEMP,Unemployment Rate,2025-05-02,4.2,-0.0,0.655,3.107,False
 CLAIMS,Initial Jobless Claims,2025-05-08,228000.0,-0.24,-2.533,-1.412,False
 CPI,CPI m/m,2025-05-13,0.162,-0.239,0.613,-1.23,False
 CORE_CPI,Core CPI m/m,2025-05-13,0.239,0.074,0.613,-1.23,False
+CLAIMS,Initial Jobless Claims,2025-05-15,226000.0,0.108,1.201,-0.035,False
 RETAIL,Retail Sales m/m,2025-05-15,0.103,-0.409,1.201,-0.035,False
 PPI,PPI m/m,2025-05-15,-0.27,-1.842,1.201,-0.035,False
-CLAIMS,Initial Jobless Claims,2025-05-15,226000.0,0.108,1.201,-0.035,False
 CLAIMS,Initial Jobless Claims,2025-05-22,225000.0,0.457,-0.558,1.578,False
 CLAIMS,Initial Jobless Claims,2025-05-29,236000.0,-0.696,0.674,-0.182,False
 CORE_PCE,Core PCE m/m,2025-05-30,0.304,0.916,-0.85,2.415,False
 CLAIMS,Initial Jobless Claims,2025-06-05,244000.0,-1.778,-0.709,-1.547,False
-NFP,Non-Farm Payrolls,2025-06-06,13.0,-0.962,-0.844,-0.599,False
 UNEMP,Unemployment Rate,2025-06-06,4.3,-0.831,-0.844,-0.599,False
-CPI,CPI m/m,2025-06-11,0.099,-0.638,0.009,1.765,False
+NFP,Non-Farm Payrolls,2025-06-06,13.0,-0.962,-0.844,-0.599,False
 CORE_CPI,Core CPI m/m,2025-06-11,0.13,-0.974,0.009,1.765,False
-CLAIMS,Initial Jobless Claims,2025-06-12,246000.0,-1.458,1.756,3.263,False
+CPI,CPI m/m,2025-06-11,0.099,-0.638,0.009,1.765,False
 PPI,PPI m/m,2025-06-12,0.337,0.45,1.756,3.263,False
+CLAIMS,Initial Jobless Claims,2025-06-12,246000.0,-1.458,1.756,3.263,False
 RETAIL,Retail Sales m/m,2025-06-17,-1.434,-2.712,-0.304,-0.269,False
 CLAIMS,Initial Jobless Claims,2025-06-18,243000.0,-0.565,0.035,-0.622,False
 CLAIMS,Initial Jobless Claims,2025-06-26,236000.0,0.716,0.147,-1.66,False
 CORE_PCE,Core PCE m/m,2025-06-27,0.234,0.132,-1.804,-1.204,False
 UNEMP,Unemployment Rate,2025-07-03,4.1,1.724,-0.5,-0.393,False
-CLAIMS,Initial Jobless Claims,2025-07-03,231000.0,1.415,-0.5,-0.393,False
 NFP,Non-Farm Payrolls,2025-07-03,-20.0,-1.361,-0.5,-0.393,False
+CLAIMS,Initial Jobless Claims,2025-07-03,231000.0,1.415,-0.5,-0.393,False
 CLAIMS,Initial Jobless Claims,2025-07-10,228000.0,1.301,0.142,1.295,False
-CORE_CPI,Core CPI m/m,2025-07-15,0.234,0.063,-0.667,0.0,False
 CPI,CPI m/m,2025-07-15,0.254,0.42,-0.667,0.0,False
+CORE_CPI,Core CPI m/m,2025-07-15,0.234,0.063,-0.667,0.0,False
 PPI,PPI m/m,2025-07-16,0.162,-0.211,0.671,0.258,False
-CLAIMS,Initial Jobless Claims,2025-07-17,221000.0,1.542,-0.411,-0.024,False
 RETAIL,Retail Sales m/m,2025-07-17,0.933,0.923,-0.411,-0.024,False
+CLAIMS,Initial Jobless Claims,2025-07-17,221000.0,1.542,-0.411,-0.024,False
 CLAIMS,Initial Jobless Claims,2025-07-24,218000.0,1.19,-0.709,-1.825,False
 GDP,GDP q/q (annualised),2025-07-30,4.0,0.472,-0.848,-0.927,False
 CLAIMS,Initial Jobless Claims,2025-07-31,219000.0,0.578,-0.079,3.156,False
 CORE_PCE,Core PCE m/m,2025-07-31,0.25,0.2,-0.079,3.156,False
-NFP,Non-Farm Payrolls,2025-08-01,64.0,-0.018,3.237,4.045,False
 UNEMP,Unemployment Rate,2025-08-01,4.3,-1.6,3.237,4.045,False
+NFP,Non-Farm Payrolls,2025-08-01,64.0,-0.018,3.237,4.045,False
 CLAIMS,Initial Jobless Claims,2025-08-07,226000.0,-0.47,0.591,1.686,False
-CPI,CPI m/m,2025-08-12,0.228,0.055,-0.167,0.106,False
 CORE_CPI,Core CPI m/m,2025-08-12,0.313,0.77,-0.167,0.106,False
+CPI,CPI m/m,2025-08-12,0.228,0.055,-0.167,0.106,False
 CLAIMS,Initial Jobless Claims,2025-08-14,224000.0,-0.314,-0.736,-0.754,False
 PPI,PPI m/m,2025-08-14,0.811,2.061,-0.736,-0.754,False
 RETAIL,Retail Sales m/m,2025-08-15,0.925,0.773,-0.018,-0.154,False
@@ -532,8 +531,8 @@ CLAIMS,Initial Jobless Claims,2025-08-21,233000.0,-1.363,-0.204,0.885,False
 CLAIMS,Initial Jobless Claims,2025-08-28,229000.0,-0.407,0.745,1.957,False
 CORE_PCE,Core PCE m/m,2025-08-29,0.182,-0.49,1.203,3.393,False
 CLAIMS,Initial Jobless Claims,2025-09-04,236000.0,-0.932,-0.792,0.49,False
-NFP,Non-Farm Payrolls,2025-09-05,-70.0,-1.999,1.292,1.96,False
 UNEMP,Unemployment Rate,2025-09-05,4.3,-0.0,1.292,1.96,False
+NFP,Non-Farm Payrolls,2025-09-05,-70.0,-1.999,1.292,1.96,False
 PPI,PPI m/m,2025-09-10,-0.18,-1.475,-0.005,-0.234,False
 CORE_CPI,Core CPI m/m,2025-09-11,0.31,0.637,-0.228,0.119,False
 CLAIMS,Initial Jobless Claims,2025-09-11,259000.0,-3.275,-0.228,0.119,False
@@ -546,30 +545,30 @@ CORE_PCE,Core PCE m/m,2025-09-26,0.224,-0.105,1.005,2.23,False
 CORE_CPI,Core CPI m/m,2025-10-24,0.218,-0.433,-0.188,-3.037,False
 CPI,CPI m/m,2025-10-24,0.295,0.404,-0.188,-3.037,False
 FOMC,FOMC Rate Decision,2025-10-29,4.0,-1.0,0.442,0.823,False
-CLAIMS,Initial Jobless Claims,2025-11-20,233000.0,0.087,-0.558,-0.081,False
-CLAIMS,Initial Jobless Claims,2025-11-20,225000.0,1.036,-0.558,-0.081,False
-CLAIMS,Initial Jobless Claims,2025-11-20,231000.0,-0.568,-0.558,-0.081,False
-NFP,Non-Farm Payrolls,2025-11-20,76.0,0.233,-0.558,-0.081,False
-CLAIMS,Initial Jobless Claims,2025-11-20,221000.0,0.61,-0.558,-0.081,False
+CLAIMS,Initial Jobless Claims,2025-11-20,222000.0,0.452,-0.558,-0.081,False
 CLAIMS,Initial Jobless Claims,2025-11-20,228000.0,-0.112,-0.558,-0.081,False
+CLAIMS,Initial Jobless Claims,2025-11-20,221000.0,0.61,-0.558,-0.081,False
 CLAIMS,Initial Jobless Claims,2025-11-20,228000.0,-0.225,-0.558,-0.081,False
 UNEMP,Unemployment Rate,2025-11-20,4.4,-0.816,-0.558,-0.081,False
-CLAIMS,Initial Jobless Claims,2025-11-20,222000.0,0.452,-0.558,-0.081,False
 CLAIMS,Initial Jobless Claims,2025-11-20,222000.0,0.476,-0.558,-0.081,False
-PPI,PPI m/m,2025-11-25,0.615,1.317,1.119,1.734,False
+CLAIMS,Initial Jobless Claims,2025-11-20,233000.0,0.087,-0.558,-0.081,False
+CLAIMS,Initial Jobless Claims,2025-11-20,225000.0,1.036,-0.558,-0.081,False
+NFP,Non-Farm Payrolls,2025-11-20,76.0,0.233,-0.558,-0.081,False
+CLAIMS,Initial Jobless Claims,2025-11-20,231000.0,-0.568,-0.558,-0.081,False
 RETAIL,Retail Sales m/m,2025-11-25,0.03,-0.431,1.119,1.734,False
+PPI,PPI m/m,2025-11-25,0.615,1.317,1.119,1.734,False
 CLAIMS,Initial Jobless Claims,2025-11-26,218000.0,0.638,0.609,2.775,False
 CLAIMS,Initial Jobless Claims,2025-12-04,216000.0,0.787,0.248,0.248,False
 CORE_PCE,Core PCE m/m,2025-12-05,0.232,-0.029,0.0,-0.596,False
 FOMC,FOMC Rate Decision,2025-12-10,3.75,-1.0,-0.271,1.813,True
 CLAIMS,Initial Jobless Claims,2025-12-11,235000.0,-1.384,2.09,2.452,True
-NFP,Non-Farm Payrolls,2025-12-16,-140.0,-2.707,-0.067,0.893,True
 UNEMP,Unemployment Rate,2025-12-16,4.5,-0.811,-0.067,0.893,True
-RETAIL,Retail Sales m/m,2025-12-16,-0.027,-0.422,-0.067,0.893,True
+NFP,Non-Farm Payrolls,2025-12-16,-140.0,-2.707,-0.067,0.893,True
 NFP,Non-Farm Payrolls,2025-12-16,41.0,0.031,-0.067,0.893,True
+RETAIL,Retail Sales m/m,2025-12-16,-0.027,-0.422,-0.067,0.893,True
+CORE_CPI,Core CPI m/m,2025-12-18,0.189,-0.675,-0.215,0.306,True
 CLAIMS,Initial Jobless Claims,2025-12-18,224000.0,-0.118,-0.215,0.306,True
 CPI,CPI m/m,2025-12-18,0.252,0.029,-0.215,0.306,True
-CORE_CPI,Core CPI m/m,2025-12-18,0.189,-0.675,-0.215,0.306,True
 GDP,GDP q/q (annualised),2025-12-23,3.9,0.423,0.812,0.747,True
 CLAIMS,Initial Jobless Claims,2025-12-24,215000.0,0.79,-0.064,1.043,True
 CLAIMS,Initial Jobless Claims,2025-12-31,203000.0,1.885,-1.03,-1.293,True
@@ -582,9 +581,9 @@ PPI,PPI m/m,2026-01-14,0.409,0.604,0.796,0.535,True
 PPI,PPI m/m,2026-01-14,0.129,-0.395,0.796,0.535,True
 RETAIL,Retail Sales m/m,2026-01-14,0.718,0.636,0.796,0.535,True
 CLAIMS,Initial Jobless Claims,2026-01-15,201000.0,1.044,-0.259,-0.869,True
+CORE_PCE,Core PCE m/m,2026-01-22,0.177,-0.658,1.569,2.94,True
 CORE_PCE,Core PCE m/m,2026-01-22,0.156,-0.816,1.569,2.94,True
 CLAIMS,Initial Jobless Claims,2026-01-22,210000.0,-0.32,1.569,2.94,True
-CORE_PCE,Core PCE m/m,2026-01-22,0.177,-0.658,1.569,2.94,True
 CLAIMS,Initial Jobless Claims,2026-01-29,211000.0,-0.527,0.279,-10.531,True
 PPI,PPI m/m,2026-01-30,0.356,0.334,-10.78,-12.519,True
 CLAIMS,Initial Jobless Claims,2026-02-05,230000.0,-2.072,-1.238,0.586,True
@@ -595,8 +594,8 @@ CLAIMS,Initial Jobless Claims,2026-02-12,230000.0,-1.443,-2.944,-1.024,True
 CPI,CPI m/m,2026-02-13,0.171,-0.604,1.978,-0.859,True
 CORE_CPI,Core CPI m/m,2026-02-13,0.295,0.7,1.978,-0.859,True
 CLAIMS,Initial Jobless Claims,2026-02-19,208000.0,0.994,-0.242,1.425,True
-CORE_PCE,Core PCE m/m,2026-02-20,0.316,1.152,1.671,4.566,True
 GDP,GDP q/q (annualised),2026-02-20,0.2,-0.702,1.671,4.566,True
+CORE_PCE,Core PCE m/m,2026-02-20,0.316,1.152,1.671,4.566,True
 CLAIMS,Initial Jobless Claims,2026-02-26,211000.0,0.705,-0.612,0.415,True
 PPI,PPI m/m,2026-02-27,0.578,1.129,1.034,2.26,True
 CLAIMS,Initial Jobless Claims,2026-03-05,214000.0,0.536,-1.091,0.467,True
@@ -612,8 +611,8 @@ CLAIMS,Initial Jobless Claims,2026-03-19,205000.0,0.646,-5.933,-6.562,True
 CLAIMS,Initial Jobless Claims,2026-03-26,211000.0,-0.025,-3.866,-1.314,True
 RETAIL,Retail Sales m/m,2026-04-01,0.869,0.917,3.561,0.691,True
 CLAIMS,Initial Jobless Claims,2026-04-02,203000.0,0.782,-2.772,-2.668,True
-NFP,Non-Farm Payrolls,2026-04-03,214.0,2.236,0.107,0.107,True
 UNEMP,Unemployment Rate,2026-04-03,4.3,0.891,0.107,0.107,True
+NFP,Non-Farm Payrolls,2026-04-03,214.0,2.236,0.107,0.107,True
 CORE_PCE,Core PCE m/m,2026-04-09,0.336,1.224,0.854,0.214,True
 CLAIMS,Initial Jobless Claims,2026-04-09,218000.0,-1.005,0.854,0.214,True
 CPI,CPI m/m,2026-04-10,0.865,5.125,-0.635,-1.05,True
@@ -623,39 +622,39 @@ CLAIMS,Initial Jobless Claims,2026-04-16,208000.0,0.124,-0.317,1.161,True
 RETAIL,Retail Sales m/m,2026-04-21,1.658,1.829,-2.261,-1.57,True
 CLAIMS,Initial Jobless Claims,2026-04-23,215000.0,-0.497,-0.61,-0.255,True
 GDP,GDP q/q (annualised),2026-04-30,2.5,0.134,1.493,1.82,True
-CLAIMS,Initial Jobless Claims,2026-04-30,190000.0,2.072,1.493,1.82,True
 CORE_PCE,Core PCE m/m,2026-04-30,0.256,0.155,1.493,1.82,True
+CLAIMS,Initial Jobless Claims,2026-04-30,190000.0,2.072,1.493,1.82,True
 CLAIMS,Initial Jobless Claims,2026-05-07,199000.0,0.806,0.354,0.775,True
-NFP,Non-Farm Payrolls,2026-05-08,148.0,1.216,0.42,0.378,True
 UNEMP,Unemployment Rate,2026-05-08,4.3,-0.0,0.42,0.378,True
-CORE_CPI,Core CPI m/m,2026-05-12,0.376,1.828,-0.888,-0.465,True
+NFP,Non-Farm Payrolls,2026-05-08,148.0,1.216,0.42,0.378,True
 CPI,CPI m/m,2026-05-12,0.64,2.034,-0.888,-0.465,True
+CORE_CPI,Core CPI m/m,2026-05-12,0.376,1.828,-0.888,-0.465,True
 PPI,PPI m/m,2026-05-13,1.08,2.481,0.427,-0.03,True
 RETAIL,Retail Sales m/m,2026-05-14,0.586,0.365,-0.455,-3.076,True
 CLAIMS,Initial Jobless Claims,2026-05-14,212000.0,-0.824,-0.455,-3.076,True
 CLAIMS,Initial Jobless Claims,2026-05-21,210000.0,-0.539,0.159,-0.267,True
-CLAIMS,Initial Jobless Claims,2026-05-28,212000.0,-0.829,1.144,3.251,True
 CORE_PCE,Core PCE m/m,2026-05-28,0.283,0.364,1.144,3.251,True
+CLAIMS,Initial Jobless Claims,2026-05-28,212000.0,-0.829,1.144,3.251,True
 CLAIMS,Initial Jobless Claims,2026-06-04,225000.0,-1.535,0.853,-2.275,True
-NFP,Non-Farm Payrolls,2026-06-05,63.0,0.346,-3.101,-3.143,True
 UNEMP,Unemployment Rate,2026-06-05,4.3,-0.0,-3.101,-3.143,True
+NFP,Non-Farm Payrolls,2026-06-05,63.0,0.346,-3.101,-3.143,True
 CORE_CPI,Core CPI m/m,2026-06-10,0.208,-0.415,-3.572,-4.022,True
 CPI,CPI m/m,2026-06-10,0.473,0.781,-3.572,-4.022,True
 PPI,PPI m/m,2026-06-11,0.521,0.181,-0.467,2.552,True
 CLAIMS,Initial Jobless Claims,2026-06-11,230000.0,-1.323,-0.467,2.552,True
 RETAIL,Retail Sales m/m,2026-06-17,1.035,0.881,0.62,-2.492,True
 CLAIMS,Initial Jobless Claims,2026-06-18,227000.0,-0.653,-3.093,-4.079,True
-CORE_PCE,Core PCE m/m,2026-06-25,0.31,0.753,0.968,2.183,True
 CLAIMS,Initial Jobless Claims,2026-06-25,216000.0,0.67,0.968,2.183,True
+CORE_PCE,Core PCE m/m,2026-06-25,0.31,0.753,0.968,2.183,True
+NFP,Non-Farm Payrolls,2026-07-02,31.0,0.007,1.061,2.085,True
 CLAIMS,Initial Jobless Claims,2026-07-02,217000.0,0.683,1.061,2.085,True
 UNEMP,Unemployment Rate,2026-07-02,4.2,0.917,1.061,2.085,True
-NFP,Non-Farm Payrolls,2026-07-02,31.0,0.007,1.061,2.085,True
 CLAIMS,Initial Jobless Claims,2026-07-09,217000.0,0.508,1.431,0.767,True
 CORE_CPI,Core CPI m/m,2026-07-14,-0.017,-2.868,1.598,1.151,True
 CPI,CPI m/m,2026-07-14,-0.422,-4.021,1.598,1.151,True
 PPI,PPI m/m,2026-07-15,-0.127,-1.917,-0.44,-1.907,True
-RETAIL,Retail Sales m/m,2026-07-16,0.203,-0.426,-1.473,-0.814,True
 CLAIMS,Initial Jobless Claims,2026-07-16,209000.0,0.94,-1.473,-0.814,True
+RETAIL,Retail Sales m/m,2026-07-16,0.203,-0.426,-1.473,-0.814,True
 CLAIMS,Initial Jobless Claims,2026-07-23,189000.0,2.319,-2.449,-1.953,True
 CLAIMS,Initial Jobless Claims,2026-07-30,198000.0,0.885,1.581,1.752,True
 GDP,GDP q/q (annualised),2026-07-30,2.2,-0.137,1.581,1.752,True
@@ -678,8 +677,8 @@ CLAIMS,Initial Jobless Claims,2026-09-10,207000.0,0.046,-1.197,-1.161,True
 PPI,PPI m/m,2026-09-10,0.413,0.052,-1.197,-1.161,True
 CPI,CPI m/m,2026-09-11,0.396,0.431,0.036,-1.257,True
 CORE_CPI,Core CPI m/m,2026-09-11,0.29,0.649,0.036,-1.257,True
-FOMC,FOMC Rate Decision,2026-09-16,4.0,1.0,1.262,1.544,True
 RETAIL,Retail Sales m/m,2026-09-16,1.45,1.35,1.262,1.544,True
+FOMC,FOMC Rate Decision,2026-09-16,4.0,1.0,1.262,1.544,True
 CLAIMS,Initial Jobless Claims,2026-09-17,198000.0,0.758,0.278,0.852,True
 CLAIMS,Initial Jobless Claims,2026-09-24,198000.0,0.551,-0.472,0.065,True
 CORE_PCE,Core PCE m/m,2026-09-30,0.274,0.357,0.167,0.541,True
@@ -689,13 +688,13 @@ NFP,Non-Farm Payrolls,2026-10-02,3.0,-0.431,-0.952,-1.083,True
 CLAIMS,Initial Jobless Claims,2026-10-08,198000.0,0.233,0.394,1.826,True
 CPI,CPI m/m,2026-10-14,0.649,1.408,-1.661,-0.172,True
 CORE_CPI,Core CPI m/m,2026-10-14,0.335,1.159,-1.661,-0.172,True
-RETAIL,Retail Sales m/m,2026-10-15,0.828,0.445,1.514,1.782,True
 PPI,PPI m/m,2026-10-15,1.408,2.744,1.514,1.782,True
 CLAIMS,Initial Jobless Claims,2026-10-15,200000.0,-0.164,1.514,1.782,True
+RETAIL,Retail Sales m/m,2026-10-15,0.828,0.445,1.514,1.782,True
 CLAIMS,Initial Jobless Claims,2026-10-22,195000.0,0.382,-2.159,-3.424,True
+CLAIMS,Initial Jobless Claims,2026-10-29,195000.0,0.31,-0.499,-3.769,True
 CORE_PCE,Core PCE m/m,2026-10-29,0.325,0.947,-0.499,-3.769,True
 GDP,GDP q/q (annualised),2026-10-29,4.3,0.656,-0.499,-3.769,True
-CLAIMS,Initial Jobless Claims,2026-10-29,195000.0,0.31,-0.499,-3.769,True
 CLAIMS,Initial Jobless Claims,2026-11-05,191000.0,0.632,0.994,0.047,True
 NFP,Non-Farm Payrolls,2026-11-06,144.0,0.928,-0.938,0.024,True
 UNEMP,Unemployment Rate,2026-11-06,4.1,0.941,-0.938,0.024,True
