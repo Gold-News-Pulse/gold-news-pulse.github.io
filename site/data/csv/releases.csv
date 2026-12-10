@@ -707,4 +707,4 @@ CORE_PCE,Core PCE m/m,2026-11-25,0.293,0.43,-0.733,2.181,True
 CLAIMS,Initial Jobless Claims,2026-12-03,181000.0,1.962,2.484,2.821,True
 NFP,Non-Farm Payrolls,2026-12-04,-6.0,-0.671,0.329,0.369,True
 UNEMP,Unemployment Rate,2026-12-04,4.0,0.941,0.329,0.369,True
-CLAIMS,Initial Jobless Claims,2026-12-10,193000.0,0.125,0.218,,True
+CLAIMS,Initial Jobless Claims,2026-12-10,193000.0,0.125,-1.896,,True
