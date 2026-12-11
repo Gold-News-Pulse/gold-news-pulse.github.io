@@ -559,7 +559,7 @@ CLAIMS,Initial Jobless Claims,2025-11-26,218000.0,0.638,0.609,2.775,False
 CLAIMS,Initial Jobless Claims,2025-12-04,216000.0,0.787,0.248,0.248,False
 CORE_PCE,Core PCE m/m,2025-12-05,0.232,-0.029,0.0,-0.596,False
 FOMC,FOMC Rate Decision,2025-12-10,3.75,-1.0,-0.271,1.813,False
-CLAIMS,Initial Jobless Claims,2025-12-11,235000.0,-1.384,2.09,2.452,True
+CLAIMS,Initial Jobless Claims,2025-12-11,235000.0,-1.384,2.09,2.452,False
 NFP,Non-Farm Payrolls,2025-12-16,-140.0,-2.707,-0.067,0.893,True
 UNEMP,Unemployment Rate,2025-12-16,4.5,-0.811,-0.067,0.893,True
 RETAIL,Retail Sales m/m,2025-12-16,-0.027,-0.422,-0.067,0.893,True
@@ -707,4 +707,4 @@ CORE_PCE,Core PCE m/m,2026-11-25,0.293,0.43,-0.733,2.181,True
 CLAIMS,Initial Jobless Claims,2026-12-03,181000.0,1.962,2.484,2.821,True
 NFP,Non-Farm Payrolls,2026-12-04,-6.0,-0.671,0.329,0.369,True
 UNEMP,Unemployment Rate,2026-12-04,4.0,0.941,0.329,0.369,True
-CLAIMS,Initial Jobless Claims,2026-12-10,193000.0,0.125,-1.896,,True
+CLAIMS,Initial Jobless Claims,2026-12-10,193000.0,0.125,-2.857,,True
