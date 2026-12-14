@@ -1,7 +1,7 @@
 name,n,avg_abs_move,max_move,p_up,beat_n,beat_avg,beat_p_down,miss_n,miss_avg,miss_p_up,inline_avg_abs,beta_per_std,corr,last_year_avg_abs,event,unit,reliability,rank
 Unemployment Rate,59,1.019,3.237,52.542,17,0.142,41.176,16,0.306,50.0,1.147,-0.223,-0.136,1.117,UNEMP,%,weak,1
 Non-Farm Payrolls,60,1.003,3.237,51.667,6,0.073,33.333,19,-0.045,42.105,1.113,-0.016,-0.011,1.042,NFP,K jobs,no clear link,2
-PPI m/m,60,0.989,10.78,53.333,16,0.233,37.5,17,0.112,35.294,1.275,0.037,0.025,1.731,PPI,% m/m,no clear link,3
+PPI m/m,59,0.991,10.78,54.237,15,0.308,33.333,17,0.112,35.294,1.275,0.051,0.035,1.731,PPI,% m/m,no clear link,3
 GDP q/q (annualised),15,0.955,2.575,66.667,1,-0.499,100.0,2,0.618,50.0,0.976,-0.825,-0.282,1.211,GDP,%,moderate,4
 Initial Jobless Claims,261,0.895,5.933,50.575,79,-0.066,50.633,65,-0.081,46.154,0.907,-0.03,-0.025,1.226,CLAIMS,claims,no clear link,5
 Retail Sales m/m,60,0.887,3.561,50.0,14,0.525,42.857,12,-0.239,41.667,0.781,0.288,0.187,1.17,RETAIL,% m/m,weak,6
