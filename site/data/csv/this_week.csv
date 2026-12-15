@@ -1,6 +1,6 @@
 title,when_pkt,date,impact,forecast,previous,status,event,note,avg_move,strong_avg,strong_p_down,weak_avg,weak_p_up
-Core PPI m/m,"Tue 15 Dec, 17:30",2026-12-15T13:30:00Z,High,0.2%,0.3%,upcoming,PPI,Inflation at the factory/wholesale level – an early signal for consumer inflation.,0.991,0.308,33.333,0.112,35.294
-PPI m/m,"Tue 15 Dec, 17:30",2026-12-15T13:30:00Z,High,-0.1%,0.3%,upcoming,PPI,Inflation at the factory/wholesale level – an early signal for consumer inflation.,0.991,0.308,33.333,0.112,35.294
+Core PPI m/m,"Tue 15 Dec, 17:30",2026-12-15T13:30:00Z,High,0.2%,0.3%,released,PPI,Inflation at the factory/wholesale level – an early signal for consumer inflation.,0.991,0.308,33.333,0.112,35.294
+PPI m/m,"Tue 15 Dec, 17:30",2026-12-15T13:30:00Z,High,-0.1%,0.3%,released,PPI,Inflation at the factory/wholesale level – an early signal for consumer inflation.,0.991,0.308,33.333,0.112,35.294
 Core Retail Sales m/m,"Wed 16 Dec, 17:30",2026-12-16T13:30:00Z,High,-0.1%,0.6%,upcoming,RETAIL,How much Americans spent in shops. Strong spending = strong economy and dollar.,0.894,0.525,42.857,-0.239,41.667
 Retail Sales m/m,"Wed 16 Dec, 17:30",2026-12-16T13:30:00Z,High,0.0%,0.2%,upcoming,RETAIL,How much Americans spent in shops. Strong spending = strong economy and dollar.,0.894,0.525,42.857,-0.239,41.667
 Philly Fed Manufacturing Index,"Thu 17 Dec, 17:30",2026-12-17T13:30:00Z,Medium,12.3,6.3,upcoming,,,,,,,
