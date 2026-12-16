@@ -558,10 +558,10 @@ CLAIMS,Initial Jobless Claims,2025-12-04,216000.0,0.787,0.248,0.248,False
 CORE_PCE,Core PCE m/m,2025-12-05,0.232,-0.029,0.0,-0.596,False
 FOMC,FOMC Rate Decision,2025-12-10,3.75,-1.0,-0.271,1.813,False
 CLAIMS,Initial Jobless Claims,2025-12-11,235000.0,-1.384,2.09,2.452,False
-UNEMP,Unemployment Rate,2025-12-16,4.5,-0.811,-0.067,0.893,True
-NFP,Non-Farm Payrolls,2025-12-16,-140.0,-2.707,-0.067,0.893,True
-RETAIL,Retail Sales m/m,2025-12-16,-0.027,-0.422,-0.067,0.893,True
-NFP,Non-Farm Payrolls,2025-12-16,41.0,0.031,-0.067,0.893,True
+UNEMP,Unemployment Rate,2025-12-16,4.5,-0.811,-0.067,0.893,False
+NFP,Non-Farm Payrolls,2025-12-16,-140.0,-2.707,-0.067,0.893,False
+RETAIL,Retail Sales m/m,2025-12-16,-0.027,-0.422,-0.067,0.893,False
+NFP,Non-Farm Payrolls,2025-12-16,41.0,0.031,-0.067,0.893,False
 CORE_CPI,Core CPI m/m,2025-12-18,0.189,-0.675,-0.215,0.306,True
 CLAIMS,Initial Jobless Claims,2025-12-18,224000.0,-0.118,-0.215,0.306,True
 CPI,CPI m/m,2025-12-18,0.252,0.029,-0.215,0.306,True
@@ -709,4 +709,4 @@ FOMC,FOMC Rate Decision,2026-12-09,4.25,1.0,0.124,-1.351,True
 CORE_CPI,Core CPI m/m,2026-12-10,0.245,0.09,-1.473,-1.528,True
 CPI,CPI m/m,2026-12-10,-0.083,-1.66,-1.473,-1.528,True
 CLAIMS,Initial Jobless Claims,2026-12-10,193000.0,0.125,-1.473,-1.528,True
-PPI,PPI m/m,2026-12-15,-0.125,-1.555,0.957,,True
+PPI,PPI m/m,2026-12-15,-0.125,-1.555,0.783,,True
