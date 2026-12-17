@@ -1,8 +1,8 @@
 title,when_pkt,date,impact,forecast,previous,status,event,note,avg_move,strong_avg,strong_p_down,weak_avg,weak_p_up
 Core PPI m/m,"Tue 15 Dec, 17:30",2026-12-15T13:30:00Z,High,0.2%,0.3%,released,PPI,Inflation at the factory/wholesale level – an early signal for consumer inflation.,0.996,0.308,33.333,0.171,42.105
 PPI m/m,"Tue 15 Dec, 17:30",2026-12-15T13:30:00Z,High,-0.1%,0.3%,released,PPI,Inflation at the factory/wholesale level – an early signal for consumer inflation.,0.996,0.308,33.333,0.171,42.105
-Core Retail Sales m/m,"Wed 16 Dec, 17:30",2026-12-16T13:30:00Z,High,-0.1%,0.6%,released,RETAIL,How much Americans spent in shops. Strong spending = strong economy and dollar.,0.923,0.525,42.857,-0.421,38.462
-Retail Sales m/m,"Wed 16 Dec, 17:30",2026-12-16T13:30:00Z,High,0.0%,0.2%,released,RETAIL,How much Americans spent in shops. Strong spending = strong economy and dollar.,0.923,0.525,42.857,-0.421,38.462
+Core Retail Sales m/m,"Wed 16 Dec, 17:30",2026-12-16T13:30:00Z,High,-0.1%,0.6%,released,RETAIL,How much Americans spent in shops. Strong spending = strong economy and dollar.,0.906,0.525,42.857,-0.344,38.462
+Retail Sales m/m,"Wed 16 Dec, 17:30",2026-12-16T13:30:00Z,High,0.0%,0.2%,released,RETAIL,How much Americans spent in shops. Strong spending = strong economy and dollar.,0.906,0.525,42.857,-0.344,38.462
 Philly Fed Manufacturing Index,"Thu 17 Dec, 17:30",2026-12-17T13:30:00Z,Medium,12.3,6.3,upcoming,,,,,,,
 Revised UoM Consumer Sentiment,"Fri 18 Dec, 19:00",2026-12-18T15:00:00Z,Medium,55.8,55.7,upcoming,,How confident US consumers feel about the economy.,,,,,
 Revised UoM Inflation Expectations,"Fri 18 Dec, 19:00",2026-12-18T15:00:00Z,Medium,,3.5%,upcoming,,What consumers expect inflation to be. Higher expectations worry the Fed.,,,,,
