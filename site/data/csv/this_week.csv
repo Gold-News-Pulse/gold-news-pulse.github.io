@@ -1,5 +1,5 @@
 title,when_pkt,date,impact,forecast,previous,status,event,note,avg_move,strong_avg,strong_p_down,weak_avg,weak_p_up
 CB Consumer Confidence,"Tue 22 Dec, 19:00",2026-12-22T15:00:00Z,Medium,101.6,103.3,released,,,,,,,
-Core PCE Price Index m/m,"Wed 23 Dec, 17:30",2026-12-23T13:30:00Z,High,0.2%,0.3%,released,CORE_PCE,The Fed's favourite inflation measure.,0.868,-0.043,43.75,0.091,47.826
+Core PCE Price Index m/m,"Wed 23 Dec, 17:30",2026-12-23T13:30:00Z,High,0.2%,0.3%,released,CORE_PCE,The Fed's favourite inflation measure.,0.863,-0.043,43.75,0.091,47.826
 Final GDP q/q,"Wed 23 Dec, 17:30",2026-12-23T13:30:00Z,High,4.3%,4.3%,released,GDP,Total size/growth of the US economy.,0.955,-0.499,100.0,0.618,50.0
 Final GDP Price Index q/q,"Wed 23 Dec, 17:30",2026-12-23T13:30:00Z,Medium,1.9%,1.9%,released,,Total size/growth of the US economy.,,,,,
