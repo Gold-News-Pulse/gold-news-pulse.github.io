@@ -563,7 +563,7 @@ CLAIMS,Initial Jobless Claims,2025-12-18,224000.0,-0.118,-0.215,0.306,False
 CPI,CPI m/m,2025-12-18,0.252,0.029,-0.215,0.306,False
 CORE_CPI,Core CPI m/m,2025-12-18,0.189,-0.675,-0.215,0.306,False
 GDP,GDP q/q (annualised),2025-12-23,3.9,0.423,0.812,0.747,False
-CLAIMS,Initial Jobless Claims,2025-12-24,215000.0,0.79,-0.064,1.043,True
+CLAIMS,Initial Jobless Claims,2025-12-24,215000.0,0.79,-0.064,1.043,False
 CLAIMS,Initial Jobless Claims,2025-12-31,203000.0,1.885,-1.03,-1.293,True
 CLAIMS,Initial Jobless Claims,2026-01-08,207000.0,1.142,-0.04,0.861,True
 UNEMP,Unemployment Rate,2026-01-09,4.4,0.841,0.901,3.452,True
@@ -709,4 +709,4 @@ CPI,CPI m/m,2026-12-10,-0.083,-1.66,-1.473,-1.528,True
 PPI,PPI m/m,2026-12-15,-0.125,-1.555,1.315,-1.377,True
 RETAIL,Retail Sales m/m,2026-12-16,0.006,-0.7,-2.656,-0.094,True
 CLAIMS,Initial Jobless Claims,2026-12-17,181000.0,1.407,2.633,1.075,True
-CORE_PCE,Core PCE m/m,2026-12-23,0.246,-0.331,0.36,,True
+CORE_PCE,Core PCE m/m,2026-12-23,0.246,-0.331,0.602,,True
