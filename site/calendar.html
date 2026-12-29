@@ -188,7 +188,7 @@ function planCard(plan) {
     for (const r of plan.review) {
       const li = el('li'); li.append(el('b', r.ok ? 'up' : null, (r.ok ? '✔ ' : '• ') + r.level + ': ' + r.status), document.createTextNode(' · ' + r.note)); ul.append(li);
     }
-    c.append(el('h4', null, 'How the weekly levels played'), ul);
+    c.append(el('h4', null, 'How the earlier levels played'), ul);
   }
   if (plan.events?.length) {
     const ul = el('ul', 'rv'); for (const e of plan.events) ul.append(el('li', null, '• ' + e));

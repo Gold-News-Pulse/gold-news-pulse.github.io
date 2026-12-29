@@ -9,70 +9,41 @@
         "2026-12-29",
         "2026-12-31"
       ],
-      "title": "Gold: sell the rally before the Fed minutes?",
-      "summary": "Gold keeps making lower highs under a strong dollar. Look for sells at 3,646-3,660 until a 4-hour close above 3,678. Buyers must hold 3,582.",
+      "title": "Gold broke the December low. Is 3,500 next?",
+      "summary": "Updated 29 Dec, 23:00 UAE. A 4-hour close at 3,559 triggered plan C. Sell a retest of 3,574-3,582. A 4-hour close above 3,604 means the break has failed.",
       "chart": "4-hour",
       "page": "weekly.html",
       "levels": [
         {
-          "name": "Last week's high",
-          "price": 3708
-        },
-        {
-          "name": "Bias flips above (24 Dec high)",
+          "name": "Trend changes above",
           "price": 3678
         },
         {
-          "name": "Monday's high, top of sell zone",
-          "price": 3660
+          "name": "Break has failed above",
+          "price": 3604
         },
         {
-          "name": "Point of control since 21 Dec",
-          "price": 3605
-        },
-        {
-          "name": "Monday's low",
-          "price": 3594
-        },
-        {
-          "name": "Equal lows / sell-side liquidity",
+          "name": "Broken December low",
           "price": 3582
+        },
+        {
+          "name": "First support",
+          "price": 3548
+        },
+        {
+          "name": "20 Nov low area",
+          "price": 3505
+        },
+        {
+          "name": "November low",
+          "price": 3425
         }
       ],
       "setups": [
         {
           "side": "sell",
-          "name": "Plan A: sell the rally",
-          "when": "Price climbs back to where Monday's fall began, and a 1-hour candle rejects it",
-          "entry": [
-            3646,
-            3660
-          ],
-          "stop": 3684,
-          "targets": [
-            3605,
-            3584
-          ]
-        },
-        {
-          "side": "buy",
-          "name": "Plan B: sweep and reclaim",
-          "when": "Price dips under the 3,582 lows, then a 1-hour candle closes back above 3,584",
-          "entry": [
-            3584,
-            3594
-          ],
-          "stop": 3562,
-          "targets": [
-            3630,
-            3646
-          ]
-        },
-        {
-          "side": "sell",
-          "trigger": true,
-          "name": "Plan C: breakdown retest",
-          "when": "Only after a 4-hour close below 3,580",
+          "name": "Plan C: sell the breakdown retest",
+          "when": "Triggered. The 4-hour candle closed at 3,559. Wait for price to come back and stall here",
           "entry": [
             3574,
             3582
@@ -81,6 +52,35 @@
           "targets": [
             3548,
             3505
+          ]
+        },
+        {
+          "side": "buy",
+          "trigger": true,
+          "name": "Plan B: the break fails (updated)",
+          "when": "Only after a 4-hour close above 3,604, then buy the pullback",
+          "entry": [
+            3594,
+            3604
+          ],
+          "stop": 3572,
+          "targets": [
+            3630,
+            3646
+          ]
+        },
+        {
+          "side": "sell",
+          "name": "Plan A: sell a deeper rally",
+          "when": "Price climbs all the way back and a 1-hour candle rejects the zone",
+          "entry": [
+            3646,
+            3660
+          ],
+          "stop": 3684,
+          "targets": [
+            3605,
+            3584
           ]
         },
         {
@@ -99,34 +99,52 @@
           ]
         }
       ],
+      "review": [
+        {
+          "level": "A: sell 3,646-3,660",
+          "status": "Not triggered",
+          "note": "High 3,638",
+          "ok": null
+        },
+        {
+          "level": "B: buy the sweep of 3,582",
+          "status": "Not triggered",
+          "note": "No 1-hour close back above 3,584",
+          "ok": null
+        },
+        {
+          "level": "C: breakdown below 3,580",
+          "status": "Triggered",
+          "note": "4-hour close 3,559",
+          "ok": true
+        },
+        {
+          "level": "D: breakout above 3,678",
+          "status": "Not triggered",
+          "note": "Never came close",
+          "ok": null
+        }
+      ],
       "events": [
         "Wed 30 Dec 23:00: FOMC minutes",
         "Fri 1 Jan: US markets closed for New Year"
       ],
       "images": [
         {
-          "src": "img/weekly/2026-12-29-daily.jpg",
-          "cap": "Daily: still a downtrend. Each December high is lower than the last, and price is under its 20-day average. Buyers have defended 3,582 so far."
+          "src": "img/weekly/2026-12-29-u-daily.jpg",
+          "cap": "Daily: the December low is gone. The next lows on the chart are 3,503 from 20 November and 3,425 from 25 November."
         },
         {
-          "src": "img/weekly/2026-12-29-levels.jpg",
-          "cap": "4-hour: the map. Sellers at 3,646-3,660, most volume traded near 3,605, and stops likely resting under the equal lows at 3,582."
+          "src": "img/weekly/2026-12-29-u-map.jpg",
+          "cap": "4-hour: the map now. Old support at 3,574-3,582 should act as resistance. Above 3,604 the break has failed."
         },
         {
-          "src": "img/weekly/2026-12-29-sell-rally.jpg",
-          "cap": "Plan A: sell 3,646-3,660, stop 3,684, targets 3,605 then 3,584."
+          "src": "img/weekly/2026-12-29-u-retest.jpg",
+          "cap": "Plan C, active: sell the retest of 3,574-3,582, stop 3,604, targets 3,548 then 3,505."
         },
         {
-          "src": "img/weekly/2026-12-29-sweep-buy.jpg",
-          "cap": "Plan B: after a sweep of 3,582 and a reclaim, buy 3,584-3,594, stop 3,562, targets 3,630 then 3,646."
-        },
-        {
-          "src": "img/weekly/2026-12-29-breakdown.jpg",
-          "cap": "Plan C: after a 4-hour close below 3,580, sell the retest, stop 3,604, targets 3,548 then 3,505."
-        },
-        {
-          "src": "img/weekly/2026-12-29-breakout.jpg",
-          "cap": "Plan D: after a 4-hour close above 3,678, buy the retest, stop 3,644, targets 3,708 then 3,739."
+          "src": "img/weekly/2026-12-29-u-failed.jpg",
+          "cap": "Plan B, updated: after a 4-hour close above 3,604, buy 3,594-3,604, stop 3,572, targets 3,630 then 3,646."
         }
       ]
     },

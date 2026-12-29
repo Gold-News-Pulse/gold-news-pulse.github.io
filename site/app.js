@@ -26,7 +26,7 @@ async function planCards() {
   for (const p of pick) {
     const [from, to] = p.valid, live = isLive(p), a = el('a', 'card'), d = (k) => day(parse(k)), body = el('div', 'in');
     a.href = p.page ?? 'calendar.html#' + p.date;
-    const src = (p.images?.find((i) => /plan a/i.test(i.cap)) ?? p.images?.[0])?.src ?? `img/weekly/${from}-plan-a.jpg`, img = el('img'); img.src = src; img.alt = ''; img.loading = 'lazy'; img.onerror = () => img.remove();
+    const src = (p.images?.find((i) => /active|plan a/i.test(i.cap)) ?? p.images?.[0])?.src ?? `img/weekly/${from}-plan-a.jpg`, img = el('img'); img.src = src; img.alt = ''; img.loading = 'lazy'; img.onerror = () => img.remove();
     body.append(el('span', 'state' + (live ? ' on' : ''), (live ? 'Live' : uaeToday < from ? 'Upcoming' : 'Expired') + ', ' + (from === to ? d(from) : d(from) + ' to ' + d(to))), el('h3', null, p.title), el('p', null, p.summary));
     a.append(img, body); box.append(a);
   }
