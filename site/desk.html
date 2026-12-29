@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold Trading Desk: free trading journal, P&amp;L calendar and risk calculator | Gold News Pulse</title>
+<meta name="description" content="A free trading desk for gold traders: journal your trades or import them from MetaTrader, see a P&amp;L calendar, analytics, playbooks, a pre-session routine, a position size calculator and the US news calendar. No account needed; your trades stay in your browser.">
+<meta property="og:title" content="Free Gold Trading Desk: journal, P&amp;L calendar, analytics">
+<meta property="og:description" content="Journal trades, import MetaTrader history, measure your setups and size your risk. No account needed.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%23e8b93f'/><path d='M5 17h5l3-8 5 15 3.500-10 1.500 3h4' fill='none' stroke='%2314100a' stroke-width='2.600' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="style.css?v=20261229">
+<link rel="stylesheet" href="desk.css?v=20261229">
+</head>
+<body>
+<div class="app">
+<aside class="side" id="side"><a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#e8b93f"/><path d="M5 17h5l3-8 5 15 3.500-10 1.500 3h4" fill="none" stroke="#14100a" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Gold News <i>Pulse</i></span></a>
+  <div role="tablist" aria-label="Desk sections" aria-orientation="vertical" id="tabs"></div>
+  <div class="end" id="sidelinks"></div>
+</aside>
+<button class="scrim" type="button" aria-label="Close menu" id="scrim"></button>
+<div>
+  <header class="apptop"><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 18 12" class="ic" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 2h16M1 10h16"/></svg></button><h1 id="title">Overview</h1><span class="mkt" id="mkt" title="COMEX gold futures hours, holidays not included"></span><button class="btn extra" id="import">Import</button><button class="btn extra" id="more-btn">Backup</button><button class="btn primary" id="add">Add trade</button></header>
+  <main class="desk">
+    <template id="copier-art"><svg viewBox="0 0 410 200" role="img" aria-label="One main account whose trade is repeated on three other accounts, each with its own lot size"><rect x="4" y="8" width="156" height="184" rx="18" fill="#1b1a16" stroke="#e8b93f"/><text x="22" y="40" fill="#f4f3ef" font-size="15" font-weight="600">Main account</text><g stroke-width="2"><path d="M36 84v66M62 74v58M88 92v58M114 66v52M138 56v48" stroke="#66666d"/></g><rect x="30" y="100" width="12" height="36" rx="3" fill="#3fcf8e"/><rect x="56" y="86" width="12" height="32" rx="3" fill="#3fcf8e"/><rect x="82" y="104" width="12" height="32" rx="3" fill="#f2685f"/><rect x="108" y="76" width="12" height="32" rx="3" fill="#3fcf8e"/><rect x="132" y="64" width="12" height="28" rx="3" fill="#3fcf8e"/><text x="22" y="178" fill="#96948f" font-size="13">1.00 lot</text><g transform="translate(210 8)"><rect width="190" height="50" rx="12" fill="#161618" stroke="#34343a"/><rect x="16" y="14" width="84" height="7" rx="3.500" fill="#8b8984"/><rect x="16" y="28" width="46" height="6" rx="3" fill="#3f3f45"/><text x="174" y="31" text-anchor="end" fill="#e8b93f" font-size="15" font-weight="600">0.50</text></g><path d="M172 33h26m-7-6 7 6-7 6" fill="none" stroke="#e8b93f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(210 75)"><rect width="190" height="50" rx="12" fill="#161618" stroke="#34343a"/><rect x="16" y="14" width="66" height="7" rx="3.500" fill="#8b8984"/><rect x="16" y="28" width="46" height="6" rx="3" fill="#3f3f45"/><text x="174" y="31" text-anchor="end" fill="#e8b93f" font-size="15" font-weight="600">0.20</text></g><path d="M172 100h26m-7-6 7 6-7 6" fill="none" stroke="#e8b93f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(210 142)"><rect width="190" height="50" rx="12" fill="#161618" stroke="#34343a"/><rect x="16" y="14" width="96" height="7" rx="3.500" fill="#8b8984"/><rect x="16" y="28" width="46" height="6" rx="3" fill="#3f3f45"/><text x="174" y="31" text-anchor="end" fill="#e8b93f" font-size="15" font-weight="600">0.05</text></g><path d="M172 167h26m-7-6 7 6-7 6" fill="none" stroke="#e8b93f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></template>
+    <div class="note" id="sample-note" hidden><span><b>This is sample data,</b> so you can see the desk working. Nothing you change here is saved.</span><button class="btn" id="sample-off">Start my own desk</button></div>
+    <div class="note bad" id="save-note" role="alert" hidden></div>
+    <div id="view" role="tabpanel" tabindex="-1"></div>
+    <noscript><p>This page needs JavaScript to run.</p></noscript>
+    <p class="disclaimer"><b>Not financial advice.</b> The desk counts what you enter; it does not tell you what to trade. Your trades are saved only in this browser, so download a backup now and then. Check contract size and lot value with your own broker.</p>
+  </main>
+</div>
+</div>
+<dialog class="nd card" id="dlg" aria-labelledby="dlg-h"><button class="nd-x" id="dlg-x" aria-label="Close">&times;</button><div id="dlg-body"></div></dialog>
+<script src="site.js?v=20261229"></script>
+<script src="desk.js?v=20261229"></script>
+</body>
+</html>

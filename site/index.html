@@ -8,56 +8,71 @@
 <meta property="og:title" content="Gold News Pulse">
 <meta property="og:description" content="What today's US news means for the gold price, explained in plain English. Updated every few hours.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='7' fill='%23c9a227'/></svg>">
-<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%23e8b93f'/><path d='M5 17h5l3-8 5 15 3.500-10 1.500 3h4' fill='none' stroke='%2314100a' stroke-width='2.600' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="style.css?v=20261229">
 <!-- ADS: paste your Google AdSense <script> tag here once your site is approved -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8495180378897440"
      crossorigin="anonymous"></script>
 </head>
 <body>
-<header class="top">
-  <div class="wrap bar">
-    <a class="brand" href="#">Gold News Pulse</a>
-    <nav><a href="calendar.html"><b>Trade calendar</b></a><a href="weekly.html"><b>Weekly outlook</b></a><a href="#news">News</a><a href="#week">This week</a><a href="#year">12 months</a><a href="#movers">What moves gold</a><a href="#cot">COT</a><a href="#outlook">2027</a><a href="#how">How it works</a><a href="powerbi.html">Power BI</a></nav>
-  </div>
-</header>
+<header class="top"><div class="wrap bar"><a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#e8b93f"/><path d="M5 17h5l3-8 5 15 3.500-10 1.500 3h4" fill="none" stroke="#14100a" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Gold News <i>Pulse</i></span></a><nav aria-label="Site"><a href="./" aria-current="page">Home</a><a href="calendar.html">Trade plans</a><a href="weekly.html">Weekly outlook</a><a href="./#news">News</a><a href="./#movers">Research</a><a class="only-s" href="desk.html">Trading desk</a></nav><a class="pill" href="desk.html">Trading desk</a><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 18 12" class="ic" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 2h16M1 10h16"/></svg></button></div></header>
 
 <main class="wrap">
-  <section class="hero" aria-labelledby="h-today">
-    <div>
-      <p class="kicker">Gold today · updated <span id="updated">…</span></p>
-      <h1 id="h-today"><span id="price">…</span> <small>per ounce</small></h1>
-      <p class="changes" id="changes"></p>
-      <p class="lead" id="verdict">Loading the latest data…</p>
-    </div>
-    <div class="gauges">
-      <div class="gauge card">
-        <h2>Market pressure</h2>
-        <p class="gnum" id="score">…</p>
-        <div class="meter" aria-hidden="true"><i id="score-mark"></i></div>
-        <p class="scale"><span>−100 bearish</span><span>+100 bullish</span></p>
-        <p class="muted small">Trend, momentum, the dollar, US interest rates and recent US data.</p>
+  <section class="open" aria-labelledby="h-open">
+    <div class="contours" id="contours"></div>
+    <a class="livepill" href="#news"><span class="dot"></span><span id="livepill">Live gold news and sentiment</span></a>
+    <h1 id="h-open">Know what moves gold.<br><span class="goldtext">Trade it with a plan.</span></h1>
+    <p class="sub">US news, market pressure and trade plans for XAUUSD, plus a free trading desk that shows what actually makes you money.</p>
+    <p class="cta"><a class="pill" href="desk.html">Open the trading desk</a><a class="pill ghost" href="https://www.youtube.com/@GoldNewsPulse?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 17" width="22" aria-hidden="true"><rect width="24" height="17" rx="4.500" fill="#f03"/><path d="M9.700 4.800v7.400l6.200-3.700z" fill="#fff"/></svg>Subscribe</a></p>
+    <div class="panel">
+      <div>
+        <h2>Gold today, <span id="updated">…</span></h2>
+        <p class="bigprice"><span id="price">…</span> <small>per ounce</small></p>
+        <p class="changes" id="changes"></p>
+        <div class="area" id="heroarea"></div>
+        <p class="lead" id="verdict">Loading the latest data…</p>
       </div>
-      <div class="gauge card">
-        <h2>News pulse, 24 h</h2>
-        <p class="gnum" id="pulse">…</p>
-        <div class="meter" aria-hidden="true"><i id="pulse-mark"></i></div>
-        <p class="scale"><span>−100 bearish</span><span>+100 bullish</span></p>
-        <p class="muted small" id="pulse-note">Headlines read and scored for gold.</p>
+      <div>
+        <div>
+          <h2>Market pressure</h2><p class="gnum" id="score">…</p>
+          <div class="meter" aria-hidden="true"><i id="score-mark"></i></div><p class="scale"><span>−100 bearish</span><span>+100 bullish</span></p>
+          <p class="muted small">Trend, momentum, the dollar, US interest rates and recent US data.</p>
+        </div>
+        <div>
+          <h2>News pulse, 24 hours</h2><p class="gnum" id="pulse">…</p>
+          <div class="meter" aria-hidden="true"><i id="pulse-mark"></i></div><p class="scale"><span>−100 bearish</span><span>+100 bullish</span></p>
+          <p class="muted small" id="pulse-note">Headlines read and scored for gold.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="card" style="padding:16px 18px;margin-top:28px;border-color:var(--gold)" aria-labelledby="h-daily-teaser">
-    <p class="kicker">Today · daily plan Tue 8 Dec 2026 · trade calendar</p>
-    <h2 id="h-daily-teaser" style="margin:4px 0">Buyers trapped at 3,848. <span class="up">Buy above 3,806</span> or <span class="down">sell 3,821-3,823</span>?</h2>
-    <p class="muted" style="margin:0">Entries, stops and targets with live status, the key levels (POC 3,784) and the video, by date. <a href="calendar.html"><b>Open the trade calendar &rarr;</b></a></p>
+  <section aria-labelledby="h-desk">
+    <div class="center"><h2 id="h-desk">Your whole trading day, on one desk</h2><p class="muted">Free, with no account. Your trades stay in your own browser.</p></div>
+    <div class="tiles">
+      <a href="desk.html#calendar"><svg viewBox="0 0 160 76" aria-hidden="true"><rect x="0" y="0" width="18" height="20" rx="5" fill="#2b2b30"/><rect x="22" y="0" width="18" height="20" rx="5" fill="#b14a43"/><rect x="44" y="0" width="18" height="20" rx="5" fill="#2ea873"/><rect x="66" y="0" width="18" height="20" rx="5" fill="#2ea873"/><rect x="88" y="0" width="18" height="20" rx="5" fill="#2ea873"/><rect x="110" y="0" width="18" height="20" rx="5" fill="#b14a43"/><rect x="132" y="0" width="18" height="20" rx="5" fill="#2b2b30"/><rect x="0" y="25" width="18" height="20" rx="5" fill="#2ea873"/><rect x="22" y="25" width="18" height="20" rx="5" fill="#2ea873"/><rect x="44" y="25" width="18" height="20" rx="5" fill="#2b2b30"/><rect x="66" y="25" width="18" height="20" rx="5" fill="#b14a43"/><rect x="88" y="25" width="18" height="20" rx="5" fill="#2b2b30"/><rect x="110" y="25" width="18" height="20" rx="5" fill="#2ea873"/><rect x="132" y="25" width="18" height="20" rx="5" fill="#b14a43"/><rect x="0" y="50" width="18" height="20" rx="5" fill="#2b2b30"/><rect x="22" y="50" width="18" height="20" rx="5" fill="#2b2b30"/><rect x="44" y="50" width="18" height="20" rx="5" fill="#2ea873"/><rect x="66" y="50" width="18" height="20" rx="5" fill="#2ea873"/><rect x="88" y="50" width="18" height="20" rx="5" fill="#2ea873"/><rect x="110" y="50" width="18" height="20" rx="5" fill="#b14a43"/><rect x="132" y="50" width="18" height="20" rx="5" fill="#2b2b30"/></svg><h3>P&amp;L calendar</h3><p>Your month at a glance: green days, red days, weekly totals and your best day.</p></a>
+      <a href="desk.html#journal"><svg viewBox="0 0 160 76" aria-hidden="true"><rect x="0" y="0" width="66" height="7" rx="3.500" fill="#66666d"/><rect x="0" y="11" width="40" height="5" rx="2.500" fill="#37373c"/><rect x="104" y="0" width="48" height="17" rx="8.500" fill="none" stroke="#3fcf8e" stroke-width="1.600"/><rect x="0" y="27" width="84" height="7" rx="3.500" fill="#66666d"/><rect x="0" y="38" width="50" height="5" rx="2.500" fill="#37373c"/><rect x="104" y="27" width="48" height="17" rx="8.500" fill="none" stroke="#f2685f" stroke-width="1.600"/><rect x="0" y="54" width="56" height="7" rx="3.500" fill="#66666d"/><rect x="0" y="65" width="34" height="5" rx="2.500" fill="#37373c"/><rect x="104" y="54" width="48" height="17" rx="8.500" fill="none" stroke="#3fcf8e" stroke-width="1.600"/></svg><h3>Trading journal</h3><p>Add trades or import your MetaTrader history. Tag setups, mistakes and notes.</p></a>
+      <a href="desk.html#analytics"><svg viewBox="0 0 160 76" aria-hidden="true"><rect x="0" y="54" width="10" height="16" rx="3" fill="#e8b93f" opacity="0.30"/><rect x="16" y="43" width="10" height="27" rx="3" fill="#e8b93f" opacity="0.38"/><rect x="32" y="58" width="10" height="12" rx="3" fill="#e8b93f" opacity="0.46"/><rect x="48" y="34" width="10" height="36" rx="3" fill="#e8b93f" opacity="0.53"/><rect x="64" y="46" width="10" height="24" rx="3" fill="#e8b93f" opacity="0.61"/><rect x="80" y="22" width="10" height="48" rx="3" fill="#e8b93f" opacity="0.69"/><rect x="96" y="37" width="10" height="33" rx="3" fill="#e8b93f" opacity="0.77"/><rect x="112" y="12" width="10" height="58" rx="3" fill="#e8b93f" opacity="0.84"/><rect x="128" y="24" width="10" height="46" rx="3" fill="#e8b93f" opacity="0.92"/><rect x="144" y="0" width="10" height="70" rx="3" fill="#e8b93f" opacity="1.00"/></svg><h3>Analytics</h3><p>Win rate, profit factor, drawdown and R, split by setup, weekday and time.</p></a>
+      <a href="desk.html#playbooks"><svg viewBox="0 0 160 76" aria-hidden="true"><circle cx="9" cy="10" r="8" fill="none" stroke="#e8b93f" stroke-width="1.800"/><path d="m5.500 10 2.500 2.800 4.800-5.300" fill="none" stroke="#e8b93f" stroke-width="1.800"/><rect x="28" y="6" width="104" height="8" rx="4" fill="#45454b"/><circle cx="9" cy="37" r="8" fill="none" stroke="#e8b93f" stroke-width="1.800"/><path d="m5.500 37 2.500 2.800 4.800-5.300" fill="none" stroke="#e8b93f" stroke-width="1.800"/><rect x="28" y="33" width="76" height="8" rx="4" fill="#45454b"/><circle cx="9" cy="64" r="8" fill="none" stroke="#e8b93f" stroke-width="1.800"/><path d="m5.500 64 2.500 2.800 4.800-5.300" fill="none" stroke="#e8b93f" stroke-width="1.800"/><rect x="28" y="60" width="120" height="8" rx="4" fill="#45454b"/></svg><h3>Playbooks</h3><p>Write your rules for each setup, then see which ones really earn.</p></a>
+      <a href="desk.html#risk"><svg viewBox="0 0 160 76" aria-hidden="true"><path d="M0 14h150" stroke="#3fcf8e" stroke-width="2" stroke-dasharray="4 4"/><path d="M0 42h150" stroke="#f4f3ef" stroke-width="2"/><path d="M0 64h150" stroke="#f2685f" stroke-width="2" stroke-dasharray="4 4"/><rect x="60" y="14" width="60" height="28" fill="#3fcf8e" opacity=".2"/><rect x="60" y="42" width="60" height="22" fill="#f2685f" opacity=".24"/></svg><h3>Position size</h3><p>Enter your entry and stop. Get the lot size that keeps your loss in check.</p></a>
+      <a href="desk.html#wire"><svg viewBox="0 0 160 76" aria-hidden="true"><circle cx="6" cy="8" r="4.500" fill="#e8b93f"/><rect x="20" y="4" width="128" height="8" rx="4" fill="#8b8984"/><circle cx="6" cy="29" r="4.500" fill="#3a3a40"/><rect x="20" y="25" width="94" height="8" rx="4" fill="#3a3a40"/><circle cx="6" cy="50" r="4.500" fill="#e8b93f"/><rect x="20" y="46" width="112" height="8" rx="4" fill="#8b8984"/><circle cx="6" cy="71" r="4.500" fill="#3a3a40"/><rect x="20" y="67" width="70" height="8" rx="4" fill="#3a3a40"/></svg><h3>Gold news wire</h3><p>Every gold headline, marked bullish or bearish, with the big ones highlighted.</p></a>
+    </div>
   </section>
 
-  <section class="card" style="padding:16px 18px;margin-top:14px" aria-labelledby="h-weekly-teaser">
-    <p class="kicker">New · weekly outlook 7-11 Dec 2026</p>
-    <h2 id="h-weekly-teaser" style="margin:4px 0">Gold: explosion or crash this week? <span class="up">Buy 3,735</span> or <span class="down">sell below 3,595</span></h2>
-    <p class="muted" style="margin:0">Monthly to 4-hour analysis, liquidity zones, stops and targets, plus the Fed and CPI. <a href="weekly.html"><b>Read the full plan and watch the video &rarr;</b></a></p>
+  <section aria-labelledby="h-plans">
+    <div class="sechead"><h2 id="h-plans">Trade plans, level by level</h2><a class="pill ghost" href="calendar.html">All plans</a></div>
+    <div class="plans" id="plancards"></div>
+  </section>
+
+  <section class="copier" aria-labelledby="h-copier">
+    <div><p class="state on">Coming soon</p><h2 id="h-copier">Trade copier</h2><p>Take a trade once on your main account and have it repeated on your other accounts, each with its own lot size and its own loss limit.</p><p class="muted">We are still planning it and there is no launch date yet. Subscribers will hear first.</p><div class="acts2"><a class="pill " href="https://www.youtube.com/@GoldNewsPulse?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 17" width="22" aria-hidden="true"><rect width="24" height="17" rx="4.500" fill="#f03"/><path d="M9.700 4.800v7.400l6.200-3.700z" fill="#fff"/></svg>Subscribe for launch news</a></div></div>
+    <div class="cart"><svg viewBox="0 0 410 200" role="img" aria-label="One main account whose trade is repeated on three other accounts, each with its own lot size"><rect x="4" y="8" width="156" height="184" rx="18" fill="#1b1a16" stroke="#e8b93f"/><text x="22" y="40" fill="#f4f3ef" font-size="15" font-weight="600">Main account</text><g stroke-width="2"><path d="M36 84v66M62 74v58M88 92v58M114 66v52M138 56v48" stroke="#66666d"/></g><rect x="30" y="100" width="12" height="36" rx="3" fill="#3fcf8e"/><rect x="56" y="86" width="12" height="32" rx="3" fill="#3fcf8e"/><rect x="82" y="104" width="12" height="32" rx="3" fill="#f2685f"/><rect x="108" y="76" width="12" height="32" rx="3" fill="#3fcf8e"/><rect x="132" y="64" width="12" height="28" rx="3" fill="#3fcf8e"/><text x="22" y="178" fill="#96948f" font-size="13">1.00 lot</text><g transform="translate(210 8)"><rect width="190" height="50" rx="12" fill="#161618" stroke="#34343a"/><rect x="16" y="14" width="84" height="7" rx="3.500" fill="#8b8984"/><rect x="16" y="28" width="46" height="6" rx="3" fill="#3f3f45"/><text x="174" y="31" text-anchor="end" fill="#e8b93f" font-size="15" font-weight="600">0.50</text></g><path d="M172 33h26m-7-6 7 6-7 6" fill="none" stroke="#e8b93f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(210 75)"><rect width="190" height="50" rx="12" fill="#161618" stroke="#34343a"/><rect x="16" y="14" width="66" height="7" rx="3.500" fill="#8b8984"/><rect x="16" y="28" width="46" height="6" rx="3" fill="#3f3f45"/><text x="174" y="31" text-anchor="end" fill="#e8b93f" font-size="15" font-weight="600">0.20</text></g><path d="M172 100h26m-7-6 7 6-7 6" fill="none" stroke="#e8b93f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(210 142)"><rect width="190" height="50" rx="12" fill="#161618" stroke="#34343a"/><rect x="16" y="14" width="96" height="7" rx="3.500" fill="#8b8984"/><rect x="16" y="28" width="46" height="6" rx="3" fill="#3f3f45"/><text x="174" y="31" text-anchor="end" fill="#e8b93f" font-size="15" font-weight="600">0.05</text></g><path d="M172 167h26m-7-6 7 6-7 6" fill="none" stroke="#e8b93f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </section>
+
+  <section class="join" aria-labelledby="h-join">
+    <h2 id="h-join">Join Gold News Pulse. It's free.</h2>
+    <p>Subscribe for gold analysis videos and Shorts, then turn on the bell so you don't miss the next trade plan.</p>
+    <div class="acts2"><a class="pill" data-register target="_blank" rel="noopener" hidden>Register free</a><a class="pill ghost" href="https://www.youtube.com/@GoldNewsPulse?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 17" width="22" aria-hidden="true"><rect width="24" height="17" rx="4.500" fill="#f03"/><path d="M9.700 4.800v7.400l6.200-3.700z" fill="#fff"/></svg>Subscribe on YouTube</a></div>
   </section>
 
   <div class="ad-slot" data-ad="top" hidden></div>
@@ -148,13 +163,14 @@
   </section>
 </main>
 
-<footer class="wrap foot"><p>Gold News Pulse · data refreshed automatically · <span id="updated2"></span></p></footer>
+<footer class="wrap foot"><div class="footgrid"><div><span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#e8b93f"/><path d="M5 17h5l3-8 5 15 3.500-10 1.500 3h4" fill="none" stroke="#14100a" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Gold News <i>Pulse</i></span></span><span>For education only. Not financial advice.</span><span id="updated2"></span></div><div><a href="desk.html">Trading desk</a><a href="calendar.html">Trade plans</a><a href="weekly.html">Weekly outlook</a></div><div><a href="./#news">Gold news</a><a href="./#week">US news this week</a><a href="./#movers">What moves gold</a></div><div><a href="./#cot">COT report</a><a href="./#outlook">Gold in 2027</a><a href="powerbi.html">Power BI report</a></div><div><a href="https://www.youtube.com/@GoldNewsPulse?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a><a href="desk.html#copier">Trade copier (coming soon)</a></div></div></footer>
 <div class="tip" id="tip" hidden></div>
 <dialog class="nd card" id="nd" aria-labelledby="nd-title">
   <button class="nd-x" id="nd-close" aria-label="Close details">&times;</button>
   <div id="nd-body"></div>
 </dialog>
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
-<script src="app.js"></script>
+<script src="site.js?v=20261229"></script>
+<script src="app.js?v=20261229"></script>
 </body>
 </html>

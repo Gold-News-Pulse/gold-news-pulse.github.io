@@ -66,7 +66,8 @@ def main(with_news: bool = True) -> None:
             '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
             f"<url><loc>{config.SITE_URL}/</loc><lastmod>{now[:10]}</lastmod><changefreq>hourly</changefreq></url>"
             f"<url><loc>{config.SITE_URL}/weekly.html</loc><changefreq>weekly</changefreq></url>"
-            f"<url><loc>{config.SITE_URL}/calendar.html</loc><changefreq>daily</changefreq></url></urlset>\n")
+            f"<url><loc>{config.SITE_URL}/calendar.html</loc><changefreq>daily</changefreq></url>"
+            f"<url><loc>{config.SITE_URL}/desk.html</loc><changefreq>monthly</changefreq></url></urlset>\n")
     print(f"Done: {DATA}")
     if failed:  # the site is still published with the previous data; this marks the run so you notice
         print(f"::warning::Kept previous data for: {', '.join(failed)}")

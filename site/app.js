@@ -13,6 +13,34 @@ const WHY = {trend: 'Price against its 50- and 200-day averages', momentum: "Gol
   dollar: 'A stronger dollar usually pushes gold down', yields: 'Higher US rates usually push gold down', data: 'Last 30 days of US data against normal'};
 const D = {};
 
+// ---- newest daily and weekly plan, marked live or expired by date (UAE) ----
+const uaeToday = new Intl.DateTimeFormat('en-CA', {timeZone: 'Asia/Dubai'}).format(new Date());
+async function planCards() {
+  const box = $('#plancards'); let P = [];
+  try { P = (await (await fetch('plans/plans.json?v=' + Math.floor(Date.now() / 600000))).json()).plans ?? []; } catch { /* shown below */ }
+  const pick = ['daily', 'weekly'].map((t) => P.filter((p) => p.type === t).sort((a, b) => (a.date < b.date ? 1 : -1))[0]).filter(Boolean);
+  if (!pick.length) { box.append(el('p', 'muted', 'Plans could not be loaded. Reload the page to try again.')); return; }
+  for (const p of pick) {
+    const [from, to] = p.valid, live = uaeToday >= from && uaeToday <= to, a = el('a', 'card'), d = (k) => day(parse(k)), body = el('div', 'in');
+    a.href = p.page ?? 'calendar.html#' + p.date;
+    const src = p.images?.[0]?.src ?? `img/weekly/${from}-plan-a.jpg`, img = el('img'); img.src = src; img.alt = ''; img.loading = 'lazy'; img.onerror = () => img.remove();
+    body.append(el('span', 'state' + (live ? ' on' : ''), (live ? 'Live' : uaeToday < from ? 'Upcoming' : 'Expired') + ', ' + (from === to ? d(from) : d(from) + ' to ' + d(to))), el('h3', null, p.title), el('p', null, p.summary));
+    a.append(img, body); box.append(a);
+  }
+}
+planCards();
+function heroArea() {
+  const v = (D.gold_prices ?? []).map((r) => +r.close).filter(Number.isFinite), box = $('#heroarea'); if (v.length < 10) return;
+  goldContours($('#contours'), v);
+  const W = 640, H = 190, x = d3.scaleLinear([0, v.length - 1], [0, W - 5]), y = d3.scaleLinear(d3.extent(v), [H - 8, 10]), svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', `Gold over the last 12 months, from ${usd(v[0])} to ${usd(v.at(-1))}`);
+  const g = svg.append('defs').append('linearGradient').attr('id', 'ga').attr('x2', 0).attr('y2', 1); g.append('stop').attr('stop-color', '#e8b93f').attr('stop-opacity', .38); g.append('stop').attr('offset', 1).attr('stop-color', '#e8b93f').attr('stop-opacity', 0);
+  svg.append('path').attr('fill', 'url(#ga)').attr('d', d3.area().x((d, i) => x(i)).y0(H).y1((d) => y(d))(v));
+  svg.append('path').attr('fill', 'none').attr('stroke', '#e8b93f').attr('stroke-width', 2.4).attr('stroke-linejoin', 'round').attr('d', d3.line().x((d, i) => x(i)).y((d) => y(d))(v));
+  svg.append('circle').attr('cx', x(v.length - 1)).attr('cy', y(v.at(-1))).attr('r', 4.5).attr('fill', '#fff');
+  box.replaceChildren(svg.node());
+  const m = D.market?.[0]; if (m) $('#livepill').textContent = `Gold ${usd(m.price)}, ${m.label.toLowerCase()} pressure`;
+}
+
 // ---- tooltip ----
 const tip = $('#tip');
 function showTip(e, lines) {
@@ -300,7 +328,7 @@ function outlook() {
   O.sources.forEach((u, i) => { const a = el('a', null, new URL(u).hostname.replace('www.', '')); a.href = u; a.target = '_blank'; a.rel = 'noopener nofollow'; src.append(a, i < O.sources.length - 1 ? ', ' : '. Bank views, not ours. Not financial advice.'); });
 }
 
-function drawAll() { hero(); news(); week(); yearChart(); rankChart(); signalChart(); cotStats(); cotChart(); outlook(); }
+function drawAll() { hero(); heroArea(); news(); week(); yearChart(); rankChart(); signalChart(); cotStats(); cotChart(); outlook(); }
 
 (async () => {
   const v = Math.floor(Date.now() / 600000); // re-download at most every 10 minutes
