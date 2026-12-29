@@ -2,6 +2,135 @@
   "note": "Trade plans published by Gold News Pulse. Prices are COMEX gold futures (GC). Times UAE. Education only, not financial advice.",
   "plans": [
     {
+      "id": "2026-12-29-weekly",
+      "type": "weekly",
+      "date": "2026-12-29",
+      "valid": [
+        "2026-12-29",
+        "2026-12-31"
+      ],
+      "title": "Gold: sell the rally before the Fed minutes?",
+      "summary": "Gold keeps making lower highs under a strong dollar. Look for sells at 3,646-3,660 until a 4-hour close above 3,678. Buyers must hold 3,582.",
+      "chart": "4-hour",
+      "page": "weekly.html",
+      "levels": [
+        {
+          "name": "Last week's high",
+          "price": 3708
+        },
+        {
+          "name": "Bias flips above (24 Dec high)",
+          "price": 3678
+        },
+        {
+          "name": "Monday's high, top of sell zone",
+          "price": 3660
+        },
+        {
+          "name": "Point of control since 21 Dec",
+          "price": 3605
+        },
+        {
+          "name": "Monday's low",
+          "price": 3594
+        },
+        {
+          "name": "Equal lows / sell-side liquidity",
+          "price": 3582
+        }
+      ],
+      "setups": [
+        {
+          "side": "sell",
+          "name": "Plan A: sell the rally",
+          "when": "Price climbs back to where Monday's fall began, and a 1-hour candle rejects it",
+          "entry": [
+            3646,
+            3660
+          ],
+          "stop": 3684,
+          "targets": [
+            3605,
+            3584
+          ]
+        },
+        {
+          "side": "buy",
+          "name": "Plan B: sweep and reclaim",
+          "when": "Price dips under the 3,582 lows, then a 1-hour candle closes back above 3,584",
+          "entry": [
+            3584,
+            3594
+          ],
+          "stop": 3562,
+          "targets": [
+            3630,
+            3646
+          ]
+        },
+        {
+          "side": "sell",
+          "trigger": true,
+          "name": "Plan C: breakdown retest",
+          "when": "Only after a 4-hour close below 3,580",
+          "entry": [
+            3574,
+            3582
+          ],
+          "stop": 3604,
+          "targets": [
+            3548,
+            3505
+          ]
+        },
+        {
+          "side": "buy",
+          "trigger": true,
+          "name": "Plan D: breakout retest",
+          "when": "Only after a 4-hour close above 3,678. This cancels plan A",
+          "entry": [
+            3668,
+            3678
+          ],
+          "stop": 3644,
+          "targets": [
+            3708,
+            3739
+          ]
+        }
+      ],
+      "events": [
+        "Wed 30 Dec 23:00: FOMC minutes",
+        "Fri 1 Jan: US markets closed for New Year"
+      ],
+      "images": [
+        {
+          "src": "img/weekly/2026-12-29-daily.jpg",
+          "cap": "Daily: still a downtrend. Each December high is lower than the last, and price is under its 20-day average. Buyers have defended 3,582 so far."
+        },
+        {
+          "src": "img/weekly/2026-12-29-levels.jpg",
+          "cap": "4-hour: the map. Sellers at 3,646-3,660, most volume traded near 3,605, and stops likely resting under the equal lows at 3,582."
+        },
+        {
+          "src": "img/weekly/2026-12-29-sell-rally.jpg",
+          "cap": "Plan A: sell 3,646-3,660, stop 3,684, targets 3,605 then 3,584."
+        },
+        {
+          "src": "img/weekly/2026-12-29-sweep-buy.jpg",
+          "cap": "Plan B: after a sweep of 3,582 and a reclaim, buy 3,584-3,594, stop 3,562, targets 3,630 then 3,646."
+        },
+        {
+          "src": "img/weekly/2026-12-29-breakdown.jpg",
+          "cap": "Plan C: after a 4-hour close below 3,580, sell the retest, stop 3,604, targets 3,548 then 3,505."
+        },
+        {
+          "src": "img/weekly/2026-12-29-breakout.jpg",
+          "cap": "Plan D: after a 4-hour close above 3,678, buy the retest, stop 3,644, targets 3,708 then 3,739."
+        }
+      ]
+    },
+    {
       "id": "2026-12-08-daily",
       "type": "daily",
       "date": "2026-12-08",
@@ -51,7 +180,7 @@
       "chart": "4-hour",
       "video": "lxyPNF9DTPM",
       "short": "yvNXg1nwACs",
-      "page": "weekly.html",
+      "page": "weekly-2026-12-07.html",
       "levels": [
         {"name": "Weekly supply (top)", "price": 3905},
         {"name": "Weekly supply (bottom)", "price": 3857},

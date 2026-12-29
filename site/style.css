@@ -202,3 +202,6 @@ section { margin: 88px 0; scroll-margin-top: 104px; }
 .cart svg { width: 100%; height: auto; display: block; font-family: var(--sans); }
 .join { text-align: center; padding: 20px 0; } .join h2 { font-size: clamp(30px, 5vw, 54px); letter-spacing: -.045em; } .join p { color: #b5b3ad; max-width: 520px; margin: 0 auto; font-size: 17px; text-wrap: balance; } .join .acts2 { justify-content: center; }
 @media (max-width: 860px) { .copier { grid-template-columns: 1fr; padding: 28px 22px; gap: 28px; } }
+
+.plans.single { grid-template-columns: 1fr; }
+@media (min-width: 861px) { .plans.single a { display: grid; grid-template-columns: 1.35fr 1fr; } .plans.single img { height: 100%; border: 0; border-right: 1px solid var(--line); } .plans.single .in { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 32px; } .plans.single h3 { font-size: 30px; letter-spacing: -.035em; } .plans.single p { font-size: 17px; } }

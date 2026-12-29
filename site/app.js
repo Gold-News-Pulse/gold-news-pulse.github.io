@@ -18,12 +18,15 @@ const uaeToday = new Intl.DateTimeFormat('en-CA', {timeZone: 'Asia/Dubai'}).form
 async function planCards() {
   const box = $('#plancards'); let P = [];
   try { P = (await (await fetch('plans/plans.json?v=' + Math.floor(Date.now() / 600000))).json()).plans ?? []; } catch { /* shown below */ }
-  const pick = ['daily', 'weekly'].map((t) => P.filter((p) => p.type === t).sort((a, b) => (a.date < b.date ? 1 : -1))[0]).filter(Boolean);
+  const isLive = (p) => uaeToday >= p.valid[0] && uaeToday <= p.valid[1];
+  let pick = ['daily', 'weekly'].map((t) => P.filter((p) => p.type === t).sort((a, b) => (a.date < b.date ? 1 : -1))[0]).filter(Boolean);
+  if (pick.some(isLive)) pick = pick.filter(isLive);
+  box.classList.toggle('single', pick.length === 1);
   if (!pick.length) { box.append(el('p', 'muted', 'Plans could not be loaded. Reload the page to try again.')); return; }
   for (const p of pick) {
-    const [from, to] = p.valid, live = uaeToday >= from && uaeToday <= to, a = el('a', 'card'), d = (k) => day(parse(k)), body = el('div', 'in');
+    const [from, to] = p.valid, live = isLive(p), a = el('a', 'card'), d = (k) => day(parse(k)), body = el('div', 'in');
     a.href = p.page ?? 'calendar.html#' + p.date;
-    const src = p.images?.[0]?.src ?? `img/weekly/${from}-plan-a.jpg`, img = el('img'); img.src = src; img.alt = ''; img.loading = 'lazy'; img.onerror = () => img.remove();
+    const src = (p.images?.find((i) => /plan a/i.test(i.cap)) ?? p.images?.[0])?.src ?? `img/weekly/${from}-plan-a.jpg`, img = el('img'); img.src = src; img.alt = ''; img.loading = 'lazy'; img.onerror = () => img.remove();
     body.append(el('span', 'state' + (live ? ' on' : ''), (live ? 'Live' : uaeToday < from ? 'Upcoming' : 'Expired') + ', ' + (from === to ? d(from) : d(from) + ' to ' + d(to))), el('h3', null, p.title), el('p', null, p.summary));
     a.append(img, body); box.append(a);
   }
